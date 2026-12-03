@@ -8,8 +8,9 @@ Use Node 22 LTS: `npm ci`, `npm run dev`. `npm run build` checks TypeScript and 
 
 ## Experience
 
-The original F & Å monogram, scroll introduction, typed names, fixed silk background, ten-second layered envelope opening and gold storybook remain. After a 7.5-second opening, the introduction scrolls slowly to the envelope over 24 seconds. It stops there until the guest chooses Open invitation. Initial action-choice buttons are removed; RSVP and directions remain inside the invitation. Manual scrolling takes control, hidden tabs pause the automatic sequence, and reduced motion shows a stationary opening and envelope. Programme and ladies’ styling are provisional; no ceremony time or RSVP deadline is invented.
+The wax seal is the only opening control. The first view is a close-up of the champagne seal and flap. One tap pulls back, opens the envelope, lifts the card, and gently scrolls through the invitation. Guest guidelines appear before the inline RSVP form; directions and calendar shortcuts remain available.
 
+Manual interaction takes control, hidden tabs pause automatic scrolling, and reduced motion reveals the invitation without an animated opening or automatic scroll. Programme and ladies’ styling remain provisional; no ceremony time or RSVP deadline is invented.
 Guests RSVP directly with their name and email, accepting or declining. Couples can add one partner name, for a maximum of two named guests per response. Optional dietary and song requests follow the supplied form reference. A secure browser cookie permits later edits without invitation codes; email alone cannot overwrite another reply.
 
 `/admin` is a password-protected organiser dashboard with both guest names, attendance totals, search/filter, CSV export, and general or personalised invitation PDF downloads. Its story editor publishes the couple’s own text and up to six photographs. The first image becomes the main portrait; the others form a responsive gallery with accessible enlargement.
