@@ -427,3 +427,92 @@ img[src*="/stationery/invitation-card"] { filter: var(--champagne-artwork); }
 @keyframes ring-caption { from {opacity:0;transform:translateY(12px)} to {opacity:1;transform:translateY(0)} }
 @keyframes ring-glow { 0%,100% {opacity:0} 50% {opacity:1} }
 @keyframes ring-scene-fade { 0% {opacity:0} 12%,85% {opacity:1} 100% {opacity:0} }
+
+/* Seal-first opening: crop the existing stationery until the guest taps it. */
+.envelope-hero {
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: radial-gradient(ellipse at center, #f4e6d055, transparent 68%);
+}
+.envelope-hero .envelope-stage {
+  width: min(82vw, 480px, 49svh);
+  margin-top: -18svh;
+  clip-path: inset(38% -32% 4% -32% round clamp(14px, 2vw, 28px));
+  transition: clip-path 780ms cubic-bezier(.4,0,.2,1);
+}
+.envelope-hero .envelope-stage[data-opening="true"] { clip-path: inset(-36% -120% -25% -120% round 0px); }
+.envelope-hero .envelope-shell { transform: scale(2.75); transform-origin: 50% 65%; }
+.envelope-hero .seal { border-radius: 50%; cursor: pointer; }
+.envelope-hero .seal img { transition: scale 200ms ease, filter 200ms ease; }
+.envelope-hero .seal:focus-visible { outline: 2px solid #725232; outline-offset: 2px; }
+@media (hover: hover) {
+  .envelope-hero .seal:not(:disabled):hover img { scale: 1.06; filter: brightness(1.04) var(--champagne-artwork); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .envelope-hero .envelope-stage, .envelope-hero .seal img { transition: none; }
+}
+@media (max-height: 460px) and (orientation: landscape) {
+  .envelope-hero .envelope-stage { width: min(62vw, 62svh); margin-top: -21svh; }
+}
+
+/* Distinct invitation chapters, rather than repeated rectangular cards. */
+.reveal .detail-sheet {
+  margin-block: clamp(42px, 8vw, 104px);
+  padding: clamp(35px, 7vw, 72px) clamp(20px, 7vw, 84px);
+  box-shadow: none;
+}
+.reveal .detail-sheet::before { border: 0; }
+.reveal .programme-sheet {
+  background: radial-gradient(ellipse at 50% 15%, #fff9ebcc, #fff9eb00 73%);
+  border: 0;
+}
+.reveal .programme-sheet::before, .reveal .programme-sheet::after {
+  content: ''; display: block; position: absolute; inset: auto;
+  left: 10%; right: 10%; height: 1px; pointer-events: none;
+  background: linear-gradient(90deg, transparent, #b79a68, transparent);
+}
+.reveal .programme-sheet::before { top: 0; }
+.reveal .programme-sheet::after { bottom: 0; }
+.reveal .programme-marker { border-radius: 55% 8%; background: #a88751; }
+.reveal .dress-sheet { border: 0; background: transparent; padding-inline: 0; }
+.reveal .dress-options { max-width: 690px; margin: 38px auto 0; align-items: stretch; }
+.reveal .dress-options article {
+  padding: 36px 22px 30px;
+  border: 1px solid #cabb9a;
+  border-radius: 48% 48% 22px 22px / 92px 92px 22px 22px;
+  background: linear-gradient(165deg, #fffdf5cc, #eee0caad);
+}
+.reveal .dress-options article + article { background: linear-gradient(165deg, #fffaf1, #eeddd9a8); }
+.reveal .guidance-sheet {
+  max-width: 760px;
+  border: 1px solid #c6ad82;
+  border-radius: 80px 80px 30px 30px / 50px 50px 30px 30px;
+  background: linear-gradient(150deg, #fffdf3f0, #f3e8d9ef);
+}
+.reveal .guest-guidance { max-width: 580px; margin: auto; }
+.reveal .guest-guidance > div {
+  position: relative;
+  padding-left: 21px;
+  border-bottom-color: #b99c6a55;
+}
+.reveal .guest-guidance > div::before {
+  content: ''; position: absolute; top: 25px; left: 2px; width: 7px; height: 7px;
+  transform: rotate(45deg); border: 1px solid #9b773e;
+}
+.reveal .rsvp-sheet {
+  max-width: 710px;
+  border: 1px solid #c6ad82;
+  border-radius: 48% 48% 36px 36px / 68px 68px 36px 36px;
+  background: linear-gradient(158deg, #fffdf6, #f5e9d8);
+  box-shadow: 0 18px 48px #694b2513;
+}
+.reveal .rsvp-form input:not([type=radio]), .reveal .rsvp-form textarea, .reveal .rsvp-form fieldset { border-radius: 12px; }
+.reveal .rsvp-notice, .reveal .rsvp-error { border-radius: 12px; }
+@media (max-width: 600px) {
+  .reveal .dress-options { gap: 16px; width: min(100%, 340px); }
+  .reveal .detail-sheet { padding-inline: clamp(18px, 5vw, 34px); }
+  .reveal .dress-sheet { padding-inline: 0; }
+  .reveal .guidance-sheet { border-radius: 48px 48px 24px 24px / 32px 32px 24px 24px; }
+}
