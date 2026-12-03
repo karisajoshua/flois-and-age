@@ -436,10 +436,11 @@ img[src*="/stationery/invitation-card"] { filter: var(--champagne-artwork); }
   overflow: hidden;
   background: radial-gradient(ellipse at center, #f4e6d055, transparent 68%);
 }
+html:has(.envelope-hero) { scrollbar-gutter: auto; }
 .envelope-hero .envelope-stage {
   width: min(82vw, 480px, 49svh);
-  margin-top: -18svh;
-  clip-path: inset(38% -32% 4% -32% round clamp(14px, 2vw, 28px));
+  margin-top: -23svh;
+  clip-path: inset(38% -32% -12% -32% round clamp(14px, 2vw, 28px));
   transition: clip-path 780ms cubic-bezier(.4,0,.2,1);
 }
 .envelope-hero .envelope-stage[data-opening="true"] { clip-path: inset(-36% -120% -25% -120% round 0px); }
