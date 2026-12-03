@@ -428,7 +428,7 @@ img[src*="/stationery/invitation-card"] { filter: var(--champagne-artwork); }
 @keyframes ring-glow { 0%,100% {opacity:0} 50% {opacity:1} }
 @keyframes ring-scene-fade { 0% {opacity:0} 12%,85% {opacity:1} 100% {opacity:0} }
 
-/* Seal-first opening: crop the existing stationery until the guest taps it. */
+/* Seal-first opening: the envelope stays in the same close-up throughout. */
 .envelope-hero {
   min-height: 100svh;
   display: grid;
@@ -436,15 +436,29 @@ img[src*="/stationery/invitation-card"] { filter: var(--champagne-artwork); }
   overflow: hidden;
   background: radial-gradient(ellipse at center, #f4e6d055, transparent 68%);
 }
-html:has(.envelope-hero) { scrollbar-gutter: auto; }
+html:has(.experience) { scrollbar-gutter: auto; }
 .envelope-hero .envelope-stage {
   width: min(82vw, 480px, 49svh);
   margin-top: -23svh;
-  clip-path: inset(38% -32% -12% -32% round clamp(14px, 2vw, 28px));
-  transition: clip-path 780ms cubic-bezier(.4,0,.2,1);
 }
-.envelope-hero .envelope-stage[data-opening="true"] { clip-path: inset(-36% -120% -25% -120% round 0px); }
+.envelope-hero .envelope-crop {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  perspective: 1400px;
+  clip-path: inset(38% -32% -12% -32% round clamp(14px, 2vw, 28px));
+}
 .envelope-hero .envelope-shell { transform: scale(2.75); transform-origin: 50% 65%; }
+.envelope-hero .paper-window {
+  bottom: 24%;
+  mask-image: linear-gradient(#000 calc(100% - 16px), transparent);
+}
+.envelope-hero .paper-card { transform: translateY(155%); }
+.envelope-hero.is-dissolving {
+  position: absolute; inset: 0 0 auto; z-index: 10; pointer-events: none;
+  animation: envelope-dissolve 1320ms ease-in-out both;
+}
+@keyframes envelope-dissolve { from { opacity: 1; } to { opacity: 0; } }
 .envelope-hero .seal { border-radius: 50%; cursor: pointer; }
 .envelope-hero .seal img { transition: scale 200ms ease, filter 200ms ease; }
 .envelope-hero .seal:focus-visible { outline: 2px solid #725232; outline-offset: 2px; }
@@ -452,7 +466,7 @@ html:has(.envelope-hero) { scrollbar-gutter: auto; }
   .envelope-hero .seal:not(:disabled):hover img { scale: 1.06; filter: brightness(1.04) var(--champagne-artwork); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .envelope-hero .envelope-stage, .envelope-hero .seal img { transition: none; }
+  .envelope-hero .seal img { transition: none; }
 }
 @media (max-height: 460px) and (orientation: landscape) {
   .envelope-hero .envelope-stage { width: min(62vw, 62svh); margin-top: -21svh; }
