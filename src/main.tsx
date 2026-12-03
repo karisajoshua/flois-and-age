@@ -63,6 +63,7 @@ function App() {
     return () => window.clearTimeout(timer);
   }, [confetti]);
   const [opened, setOpened] = useState(false);
+  const [dissolving, setDissolving] = useState(false);
   const [opening, setOpening] = useState(false);
   const [playing, setPlaying] = useState(false);
   const [musicError, setMusicError] = useState(false);
@@ -76,6 +77,15 @@ function App() {
       heading.current?.focus({preventScroll: true});
     }
   }, [opened]);
+
+  useEffect(() => {
+    if (!dissolving) return;
+    const timer = window.setTimeout(() => {
+      setDissolving(false);
+      setConfetti(true);
+    }, 1380);
+    return () => window.clearTimeout(timer);
+  }, [dissolving]);
 
   useEffect(() => {
     if (!opening) return;
@@ -94,7 +104,7 @@ function App() {
       last = now;
       if (!document.hidden) {
         elapsed += dt;
-        if (elapsed > 1900) {
+        if (elapsed > 3000) {
           const target = document.getElementById('rsvp');
           const end = target ? target.getBoundingClientRect().top + window.scrollY - 24 : document.documentElement.scrollHeight - window.innerHeight;
           if (window.scrollY >= end - 2 || window.scrollY >= document.documentElement.scrollHeight - window.innerHeight - 2) { stop(); return; }
@@ -126,14 +136,15 @@ function App() {
 
   function reveal() {
     setOpening(false);
+    setDissolving(!reduced);
     setOpened(true);
-    if (!reduced) setConfetti(true);
   }
 
   function replay() {
     window.scrollTo({top: 0, behavior: 'instant'});
     setOpening(false);
     setOpened(false);
+    setDissolving(false);
     setStarted(false);
     setConfetti(false);
     requestAnimationFrame(() => document.querySelector<HTMLElement>('.seal')?.focus({preventScroll: true}));
@@ -215,10 +226,11 @@ function App() {
         <button type="button" onClick={event => event.currentTarget.closest('details')?.removeAttribute('open')}>Close</button>
       </div>
     </details>}
-    {!opened ? <section className="envelope-hero" aria-label="Sealed wedding invitation">
+    {(!opened || dissolving) && <section className={`envelope-hero${dissolving ? ' is-dissolving' : ''}`} aria-label="Sealed wedding invitation" inert={opened}>
       <Envelope reduced={Boolean(reduced)} onOpening={startInvitation} onComplete={reveal}/>
-    </section> : <motion.section className="reveal" initial={reduced ? false : {opacity: 0}} animate={{opacity: 1}}
-      transition={{duration: reduced ? 0 : 0.65}}>
+    </section>}
+    {opened && <motion.section className="reveal" initial={reduced ? false : {opacity: 0}} animate={{opacity: 1}}
+      transition={{duration: reduced ? 0 : 1.32, ease: 'easeInOut'}}>
       <article className="invitation" aria-labelledby="invitation-title">
         <div className="invitation-copy">
           <p className="eyebrow">Together with their families</p>
