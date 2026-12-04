@@ -531,3 +531,18 @@ html:has(.experience) { scrollbar-gutter: auto; }
   .reveal .dress-sheet { padding-inline: 0; }
   .reveal .guidance-sheet { border-radius: 48px 48px 24px 24px / 32px 32px 24px 24px; }
 }
+
+/* Full-bleed three-layer champagne envelope. */
+.envelope-hero {height:100svh; min-height:100svh; width:100%; padding:0; background:#f3e5d4;}
+.envelope-hero .envelope-presentation {width:100%; max-width:none; height:100%; margin:0; padding:0;}
+.envelope-hero .envelope-stage {width:100%; max-width:none; height:100%; aspect-ratio:auto; margin:0; position:relative;}
+.envelope-hero .envelope-crop {inset:0; clip-path:none; overflow:hidden;}
+.envelope-hero .envelope-shell {position:absolute; inset:0; width:100%; height:100%; transform:none; aspect-ratio:auto;}
+.envelope-hero .envelope-back {inset:0; border-radius:0; box-shadow:none;}
+.envelope-hero .envelope-back img {width:100%; height:100%; object-fit:cover;}
+.envelope-hero .envelope-flap {inset:0; width:100%; height:100%; transform-origin:50% 0;}
+.envelope-hero .envelope-flap img {width:100%; height:142%; object-fit:fill; filter:drop-shadow(0 5px 6px #79634c30);}
+.envelope-hero .seal {top:53%; left:50%; width:min(72vw,52svh,460px); height:auto; aspect-ratio:auto; transform:translate(-50%,-28%); border-radius:0; filter:drop-shadow(0 5px 7px #8b77652e);}
+.envelope-hero .seal img {position:static; width:100%; height:auto; object-fit:contain;}
+.envelope-hero .paper-window {inset:0; display:grid; place-items:center; mask-image:none; pointer-events:none;}
+.envelope-hero .paper-card {position:relative; inset:auto; width:min(85vw,55svh,480px); height:auto; aspect-ratio:1000/1094; transform:translateY(155%);}

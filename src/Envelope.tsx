@@ -22,7 +22,7 @@ export function Envelope({reduced, onOpening, onComplete}: Props) {
     const select = (selector: string) => el.querySelector(selector);
     timeline.current = gsap.timeline({defaults: {ease: 'sine.inOut'}, onComplete})
       .to(select('.seal'), {opacity: 0, duration: 0.62})
-      .to(select('.envelope-flap'), {rotationX: -180, duration: 1.85, ease: 'power2.inOut'}, '-=0.12')
+      .to(select('.envelope-flap'), {yPercent: -110, rotationX: -35, duration: 1.85, ease: 'power2.inOut'}, '-=0.12')
       .set(select('.envelope-flap'), {zIndex: 0})
       // The bottom of the paper window conceals the card until it reaches the opening.
       .set(select('.paper-card'), {visibility: 'visible'}, '+=0.28')
@@ -36,16 +36,10 @@ export function Envelope({reduced, onOpening, onComplete}: Props) {
     <div className="envelope-stage" ref={stage}>
       <div className="envelope-crop">
         <div className="envelope-shell">
-          <div className="envelope-back">
-            <img src={asset('envelope/envelope-body.png')} alt="" width="1100" height="733"/>
-          </div>
-          <div className="envelope-flap">
-            <img className="flap-front" src={asset('envelope/envelope-flap.png')} alt="" width="1100" height="550"/>
-            <img className="flap-lining" src={asset('envelope/envelope-interior.png')} alt="" width="1100" height="733"/>
-          </div>
-          <img className="envelope-pocket" src={asset('envelope/envelope-foreground-pocket.png')} alt="" width="1100" height="550"/>
+          <div className="envelope-back"><img src="/assets/envelope/champagne-body.png" alt="" fetchPriority="high"/></div>
+          <div className="envelope-flap"><img className="flap-front" src="/assets/envelope/champagne-flap.png" alt="" fetchPriority="high"/></div>
           <button type="button" className="seal" onClick={open} disabled={busy.current} aria-label="Open wedding invitation">
-            <img src={asset('envelope/wax-seal.png')} alt="" width="300" height="300"/>
+            <img src="/assets/envelope/champagne-seal.png" alt="" fetchPriority="high"/>
           </button>
         </div>
       </div>
