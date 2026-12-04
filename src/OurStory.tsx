@@ -1,5 +1,5 @@
 import {useEffect, useState, useRef} from 'react';
-import {AnimatePresence, motion, useReducedMotion} from 'motion/react';
+import {motion, useReducedMotion} from 'motion/react';
 import {requestJson} from './request';
 export type StoryPhoto = {path: string; caption: string; url?: string};
 export type Story = {title: string; body: string; photos: StoryPhoto[]; published: boolean};
@@ -10,6 +10,9 @@ export function OurStory() {
   const photos: StoryPhoto[] = [{"path":"IMG-20261125-WA0056.jpg","caption":"Flois & Åge · 1","url":"/assets/story/IMG-20261125-WA0056.jpg"},{"path":"IMG-20261125-WA0057.jpg","caption":"Flois & Åge · 2","url":"/assets/story/IMG-20261125-WA0057.jpg"},{"path":"IMG-20261125-WA0058.jpg","caption":"Flois & Åge · 3","url":"/assets/story/IMG-20261125-WA0058.jpg"},{"path":"IMG-20261125-WA0059.jpg","caption":"Flois & Åge · 4","url":"/assets/story/IMG-20261125-WA0059.jpg"}];
   const stage = useRef<HTMLDivElement>(null);
   const [index, setIndex] = useState(0);
+  const [previousIndex, setPreviousIndex] = useState<number | null>(null);
+  const [readyPhotos, setReadyPhotos] = useState<Set<number>>(() => new Set());
+  const [failedPhotos, setFailedPhotos] = useState<Set<number>>(() => new Set());
   const [active, setActive] = useState(false);
   const [complete, setComplete] = useState(false);
   useEffect(() => {
@@ -22,18 +25,20 @@ export function OurStory() {
     return () => observer.disconnect();
   }, [reduced]);
   useEffect(() => {
-    if (!active || complete || selected || reduced) return;
+    if (!active || complete || selected || reduced || (!readyPhotos.has(index) && !failedPhotos.has(index))) return;
     let elapsed = 0;
     const timer = window.setInterval(() => {
       if (document.hidden) return;
       elapsed += 100;
-      if (elapsed < 4500) return;
+      if (elapsed < 4500 && !failedPhotos.has(index)) return;
+      const next = photos.findIndex((_, i) => i > index && !failedPhotos.has(i));
+      if (next !== -1 && !readyPhotos.has(next)) return;
       window.clearInterval(timer);
-      if (index + 1 < photos.length) setIndex(index + 1);
+      if (next !== -1) { setPreviousIndex(index); setIndex(next); }
       else setComplete(true);
     }, 100);
     return () => window.clearInterval(timer);
-  }, [active, complete, index, selected, reduced, photos.length]);
+  }, [active, complete, index, selected, reduced, photos.length, readyPhotos, failedPhotos]);
   useEffect(() => {const controller = new AbortController(); void requestJson('/api/story', undefined, {signal: controller.signal}).then(result => {if (!controller.signal.aborted) setStory(result.story);}).catch(() => {}); return () => controller.abort();}, []);
   useEffect(() => {
     if (!selected) return;
@@ -47,15 +52,21 @@ export function OurStory() {
     <div className="story-editorial">
       <div className="story-artwork">
         <div ref={stage} className="story-cinema" data-story-complete={complete || !!reduced ? 'true' : 'false'}>
-          <AnimatePresence initial={false}>
-            <motion.button key={photos[index].path} className="story-cinema-photo" onClick={() => setSelected(photos[index])} aria-label={photos[index].caption}
-              initial={reduced ? false : {opacity:0, scale:1.035, rotate: index % 2 ? 1.5 : -1.5}} animate={{opacity:1,scale:1,rotate:0}} exit={{opacity:0}} transition={{duration: reduced ? 0 : 0.9}}>
-              <img src={photos[index].url} alt={photos[index].caption} decoding="async"/>
-            </motion.button>
-          </AnimatePresence>
+          <div hidden aria-hidden="true">{photos.map((photo, i) => <img key={photo.path} src={photo.url} alt="" decoding="async"
+              onLoad={event => {const img = event.currentTarget; void img.decode().catch(() => {}).then(() => setReadyPhotos(ready => new Set(ready).add(i)));}}
+              onError={() => setFailedPhotos(failed => new Set(failed).add(i))}/>)}</div>
+          <div className="story-cinema-photo" aria-hidden="true" style={{pointerEvents:'none'}}>
+            <img src={photos[previousIndex ?? index].url} alt="" decoding="async"/>
+          </div>
+          <motion.button key={photos[index].path} type="button" className="story-cinema-photo"
+            onClick={() => setSelected(photos[index])} aria-label={photos[index].caption} style={{zIndex:1}}
+            initial={reduced ? false : {opacity:0, scale:1.015}} animate={{opacity:1, scale:1}}
+            transition={{duration: reduced ? 0 : 0.85, ease:'easeOut'}}>
+            <img src={photos[index].url} alt={photos[index].caption} decoding="async"/>
+          </motion.button>
           <div className="story-frame-ornaments" aria-hidden="true"><img className="story-frame-top" src="/assets/florals/champagne-top-left.png" alt=""/><img className="story-frame-bottom" src="/assets/florals/champagne-bottom-right.png" alt=""/></div>
         </div>
-        <div className="story-cinema-dots" aria-label="Choose a photograph">{photos.map((photo,i) => <button key={photo.path} type="button" aria-label={'Photo '+(i+1)} aria-pressed={index===i} onClick={()=>{setIndex(i);setComplete(false);setActive(true);}}/>)}</div>
+        <div className="story-cinema-dots" aria-label="Choose a photograph">{photos.map((photo,i) => <button key={photo.path} type="button" aria-label={'Photo '+(i+1)} aria-pressed={index===i} disabled={!readyPhotos.has(i)} onClick={()=>{if (i !== index) {setPreviousIndex(index);setIndex(i);}setComplete(false);setActive(true);}}/>)}</div>
         <p className="story-photo-note">{String(index+1).padStart(2,'0')} / {String(photos.length).padStart(2,'0')}</p>
       </div>
       <div className="story-prose"><span className="story-number" aria-hidden="true">01 / Forever begins</span>

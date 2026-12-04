@@ -83,20 +83,40 @@ function App() {
     const timer = window.setTimeout(() => {
       setDissolving(false);
       setConfetti(true);
-    }, 1380);
+    }, 900);
     return () => window.clearTimeout(timer);
   }, [dissolving]);
 
   useEffect(() => {
-    if (!opening) return;
+    if (!opening && !dissolving) return;
     const previous = document.documentElement.style.overflow;
     document.documentElement.style.overflow = 'hidden';
     return () => { document.documentElement.style.overflow = previous; };
-  }, [opening]);
+  }, [opening, dissolving]);
 
   useEffect(() => {
-    if (!opened || reduced) return;
+    if (!opened || dissolving || reduced) return;
     let frame = 0, last = 0, elapsed = 0, stopped = false;
+    let position = window.scrollY;
+    let end = 0, galleryTop = Infinity, galleryHeight = 0;
+    let speed = 0;
+    const gallery = document.querySelector<HTMLElement>('.story-cinema');
+    const measure = () => {
+      const target = document.getElementById('rsvp');
+      const bottom = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+      end = Math.min(bottom, target ? target.getBoundingClientRect().top + window.scrollY - 24 : bottom);
+      if (gallery) {
+        const rect = gallery.getBoundingClientRect();
+        galleryTop = rect.top + window.scrollY;
+        galleryHeight = rect.height;
+      }
+    };
+    measure();
+    const observer = new ResizeObserver(measure);
+    const content = document.querySelector('.reveal');
+    if (content) observer.observe(content);
+    if (gallery) observer.observe(gallery);
+    window.addEventListener('resize', measure);
     const stop = () => { stopped = true; cancelAnimationFrame(frame); };
     const tick = (now: number) => {
       if (stopped) return;
@@ -105,25 +125,21 @@ function App() {
       if (!document.hidden) {
         elapsed += dt;
         if (elapsed > 3000) {
-          const target = document.getElementById('rsvp');
-          const end = target ? target.getBoundingClientRect().top + window.scrollY - 24 : document.documentElement.scrollHeight - window.innerHeight;
-          if (window.scrollY >= end - 2 || window.scrollY >= document.documentElement.scrollHeight - window.innerHeight - 2) { stop(); return; }
-          const gallery = document.querySelector<HTMLElement>('.story-cinema');
-          if (gallery && gallery.dataset.storyComplete !== 'true') {
-            const rect = gallery.getBoundingClientRect();
-            if (rect.top <= Math.max(16, (window.innerHeight - rect.height) / 2) && rect.bottom > 0) {
-              frame = requestAnimationFrame(tick);
-              return;
-            }
-          }
-          distance += dt * 0.045;
-          const pixels = Math.floor(distance);
-          if (pixels > 0) { distance -= pixels; window.scrollTo({top: Math.min(end, window.scrollY + pixels), behavior: 'instant'}); }
+          if (position >= end - 1) { stop(); return; }
+          const pauseAt = galleryTop - Math.max(16, (window.innerHeight - galleryHeight) / 2);
+          const destination = gallery && gallery.dataset.storyComplete !== 'true' ? Math.min(end, pauseAt) : end;
+          const remaining = destination - position;
+          // Ease into the journey and each gallery pause; retain fractional pixels.
+          const desiredSpeed = Math.min(0.045, Math.max(0, remaining) / 900);
+          speed += (desiredSpeed - speed) * Math.min(1, dt / 240);
+          if (remaining > 0.5) {
+            position = Math.min(destination, position + dt * speed);
+            window.scrollTo({top: position, behavior: 'instant'});
+          } else speed = 0;
         }
       }
       frame = requestAnimationFrame(tick);
     };
-    let distance = 0;
     frame = requestAnimationFrame(tick);
     const interact = (event: Event) => {
       if (event.type === 'click' && event.target instanceof Element && !event.target.closest('a,button,input,textarea,select,summary')) return;
@@ -131,8 +147,11 @@ function App() {
     };
     const events = ['wheel', 'touchmove', 'keydown', 'click', 'focusin'];
     events.forEach(name => window.addEventListener(name, interact, {passive: true}));
-    return () => { stop(); events.forEach(name => window.removeEventListener(name, interact)); };
-  }, [opened, reduced]);
+    return () => {
+      stop(); observer.disconnect(); window.removeEventListener('resize', measure);
+      events.forEach(name => window.removeEventListener(name, interact));
+    };
+  }, [opened, dissolving, reduced]);
 
   function reveal() {
     setOpening(false);
@@ -192,7 +211,7 @@ function App() {
     {confetti && <div className="wedding-confetti" aria-hidden="true">
       {Array.from({length: 72}, (_, i) => <span key={i} style={{
         left: ((i * 37 + 11) % 100) + '%',
-        backgroundColor: ['#c8a45b','#f8e5b2','#fffaf0','#d9aaa0','#a98039'][i % 5],
+        backgroundColor: ['#c5b8a8','#eaded1','#fffaf0','#d9bbb4','#aa9789'][i % 5],
         width: 5 + i % 5,
         height: 7 + i % 8,
         borderRadius: i % 3 === 0 ? '50%' : '2px',
@@ -226,7 +245,7 @@ function App() {
       <Envelope reduced={Boolean(reduced)} onOpening={startInvitation} onComplete={reveal}/>
     </section>}
     {opened && <motion.section className="reveal" initial={reduced ? false : {opacity: 0}} animate={{opacity: 1}}
-      transition={{duration: reduced ? 0 : 1.32, ease: 'easeInOut'}}>
+      transition={{duration: reduced ? 0 : 0.9, ease: 'easeInOut'}}>
       <article className="invitation" aria-labelledby="invitation-title">
         <div className="invitation-copy">
           <p className="eyebrow">Together with their families</p>

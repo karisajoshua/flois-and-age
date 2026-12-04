@@ -436,7 +436,7 @@ img[src*="/stationery/invitation-card"] { filter: var(--champagne-artwork); }
   overflow: hidden;
   background: radial-gradient(ellipse at center, #f4e6d055, transparent 68%);
 }
-html:has(.experience) { scrollbar-gutter: auto; }
+html:has(.experience) { scrollbar-gutter: stable; }
 .envelope-hero .envelope-stage {
   width: min(82vw, 480px, 49svh);
   margin-top: -23svh;
@@ -456,7 +456,7 @@ html:has(.experience) { scrollbar-gutter: auto; }
 .envelope-hero .paper-card { transform: translateY(155%); }
 .envelope-hero.is-dissolving {
   position: absolute; inset: 0 0 auto; z-index: 10; pointer-events: none;
-  animation: envelope-dissolve 1320ms ease-in-out both;
+  animation: envelope-dissolve 900ms ease-in-out both;
 }
 @keyframes envelope-dissolve { from { opacity: 1; } to { opacity: 0; } }
 .envelope-hero .seal { border-radius: 50%; cursor: pointer; }
@@ -533,15 +533,18 @@ html:has(.experience) { scrollbar-gutter: auto; }
 }
 
 /* Full-bleed three-layer champagne envelope. */
-.envelope-hero {height:100svh; min-height:100svh; width:100%; padding:0; background:#f3e5d4;}
+.envelope-hero {height:100svh; min-height:100svh; width:100%; padding:0; background:#f3e5d4; overflow:clip;}
 .envelope-hero .envelope-presentation {width:100%; max-width:none; height:100%; margin:0; padding:0;}
 .envelope-hero .envelope-stage {width:100%; max-width:none; height:100%; aspect-ratio:auto; margin:0; position:relative;}
-.envelope-hero .envelope-crop {inset:0; clip-path:none; overflow:hidden;}
+.envelope-hero .envelope-crop {inset:0; clip-path:none; overflow:clip;}
 .envelope-hero .envelope-shell {position:absolute; inset:0; width:100%; height:100%; transform:none; aspect-ratio:auto;}
 .envelope-hero .envelope-back {inset:0; border-radius:0; box-shadow:none;}
 .envelope-hero .envelope-back img {width:100%; height:100%; object-fit:cover;}
-.envelope-hero .envelope-flap {inset:0; width:100%; height:100%; transform-origin:50% 0;}
-.envelope-hero .envelope-flap img {width:100%; height:142%; object-fit:fill; filter:drop-shadow(0 5px 6px #79634c30);}
+.envelope-hero .envelope-flap {
+  inset:calc(52svh - max(49vw, 53.9svh)) auto auto calc(50% - max(50vw, 55svh));
+  width:max(100vw, 110svh); height:auto; aspect-ratio:1086 / 536; transform-origin:50% 0;
+}
+.envelope-hero .envelope-flap img {width:100%; height:auto; object-fit:contain; filter:drop-shadow(0 5px 6px #79634c30);}
 .envelope-hero .seal {top:53%; left:50%; width:min(72vw,52svh,460px); height:auto; aspect-ratio:auto; transform:translate(-50%,-28%); border-radius:0; filter:drop-shadow(0 5px 7px #8b77652e);}
 .envelope-hero .seal img {position:static; width:100%; height:auto; object-fit:contain;}
 .envelope-hero .paper-window {inset:0; display:grid; place-items:center; mask-image:none; pointer-events:none;}
@@ -553,6 +556,8 @@ html:has(.experience) { scrollbar-gutter: auto; }
 .envelope-hero .envelope-flap {transform-origin:50% 0; transform-style:preserve-3d;}
 .envelope-hero .envelope-flap::before {display:none;}
 .envelope-hero .envelope-flap .flap-reverse {transform:rotateY(180deg); filter:saturate(.45) brightness(.94); backface-visibility:hidden;}
+.envelope-skip {position:absolute; right:max(16px,env(safe-area-inset-right)); bottom:max(16px,env(safe-area-inset-bottom)); z-index:6; border-radius:24px; background:#fff9f0ed;}
+.envelope-stage:has(+ .envelope-skip) .seal {pointer-events:none;}
 /* Heirloom portrait frame with layered pearl moulding and floral relief. */
 .story-cinema {--frame-inset:clamp(16px,4vw,28px); border-radius:48% 48% 24px 24px / 16% 16% 24px 24px; border:2px solid #c6b7a5; background:linear-gradient(135deg,#fffaf2 0%,#d8c8b6 25%,#f9f3e9 48%,#bfae9c 76%,#fffaf2 100%); box-shadow:0 18px 42px #67544226,inset 0 0 0 3px #fffaf3,inset 0 0 0 6px #cbbca9,inset 0 0 0 10px #f5ebdf; isolation:isolate;}
 .story-cinema::before {content:'';position:absolute;inset:12px;border:1px solid #a99a87;border-radius:inherit;pointer-events:none;z-index:2;}
