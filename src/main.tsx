@@ -70,7 +70,23 @@ function App() {
   const heading = useRef<HTMLHeadingElement>(null);
   const audio = useRef<HTMLAudioElement>(null);
   const musicMuted = useRef(false);
+  const musicWanted = useRef(false);
+  const musicPending = useRef(false);
+  const musicRetries = useRef(0);
+  const musicRetryTimer = useRef<number | undefined>(undefined);
   const reduced = useReducedMotion();
+
+  useEffect(() => {
+    document.addEventListener('visibilitychange', resumeMusic);
+    window.addEventListener('pageshow', resumeMusic);
+    return () => {
+      document.removeEventListener('visibilitychange', resumeMusic);
+      window.removeEventListener('pageshow', resumeMusic);
+      window.clearTimeout(musicRetryTimer.current);
+    };
+  }, []);
+
+  useEffect(() => { resumeMusic(); }, [opened, dissolving]);
   useEffect(() => {
     if (opened) {
       window.scrollTo({top: 0, behavior: 'instant'});
@@ -172,22 +188,42 @@ function App() {
   function startInvitation() {
     setOpening(true);
     const player = audio.current;
+    musicWanted.current = !musicMuted.current;
     if (player && !musicMuted.current) {
       player.muted = false;
       player.volume = 0.35;
-      void player.play().catch(() => setMusicError(true));
+      resumeMusic();
     }
     setStarted(true);
   }
 
-  function fadeMusic() {
+  function resumeMusic() {
     const player = audio.current;
-    if (!player) return;
+    if (!player || !musicWanted.current || document.hidden || !player.paused || musicPending.current) return;
+    musicPending.current = true;
+    // Keep the original media element and playback position through every chapter.
+    void player.play().then(() => {
+      if (!musicWanted.current) player.pause();
+      else setMusicError(false);
+    }).catch(() => {
+      if (musicWanted.current) { setPlaying(false); setMusicError(true); }
+    }).finally(() => { musicPending.current = false; });
+  }
+
+  function musicPlaying() {
     setPlaying(true);
     setMusicError(false);
-    
-    player.muted = false;
-    player.volume = 0.35;
+    musicRetries.current = 0;
+    window.clearTimeout(musicRetryTimer.current);
+  }
+
+  function musicPaused() {
+    setPlaying(false);
+    window.clearTimeout(musicRetryTimer.current);
+    if (!musicWanted.current || document.hidden || audio.current?.error || musicRetries.current >= 2) return;
+    // Recover interruptions without overriding the guest's mute choice.
+    musicRetries.current += 1;
+    musicRetryTimer.current = window.setTimeout(resumeMusic, 150);
   }
 
   function toggleMusic() {
@@ -196,17 +232,23 @@ function App() {
     setMusicError(false);
     if (!player.paused) {
       musicMuted.current = true;
-      
+      musicWanted.current = false;
+      window.clearTimeout(musicRetryTimer.current);
       player.pause();
       return;
     }
     musicMuted.current = false;
+    musicWanted.current = true;
+    musicRetries.current = 0;
     player.muted = false;
-      player.volume = 0.35;
-    void player.play().catch(() => setMusicError(true));
+    player.volume = 0.35;
+    resumeMusic();
   }
 
   return <main className="experience">
+    {wedding.music && <audio key="wedding-soundtrack" ref={audio} src={wedding.music} loop preload="auto"
+      onPlaying={musicPlaying} onPause={musicPaused} onCanPlay={resumeMusic} onEnded={resumeMusic}
+      onError={() => { setPlaying(false); setMusicError(true); }}/>}
     {opened && !reduced && <div className="falling-petals" aria-hidden="true">{Array.from({length:16},(_,i)=><span key={i} style={{left:`${(i*37+9)%100}%`,width:`${10+i%5*3}px`,height:`${15+i%5*3}px`,animationDuration:`${13+i%7*2}s`,animationDelay:`-${i*2.7}s`,backgroundColor:['#f5e9da','#e8d5bf','#fff8ef','#dfcbb6'][i%4]}}/>)}</div>}
     {confetti && <div className="wedding-confetti" aria-hidden="true">
       {Array.from({length: 72}, (_, i) => <span key={i} style={{
@@ -220,9 +262,6 @@ function App() {
       }}/>)}
     </div>}
     {wedding.music && <>
-      <audio ref={audio} src={wedding.music} loop preload="auto"
-        onPlay={fadeMusic} onPause={() => setPlaying(false)}
-        onError={() => { setPlaying(false); setMusicError(true); }}/>
       {opened && <button className="music quiet" onClick={toggleMusic} aria-label={playing ? 'Mute background music' : 'Play background music'} aria-pressed={playing}>
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9z"/>{playing ? <><path d="M16 9a4 4 0 0 1 0 6"/><path d="M19 6a8 8 0 0 1 0 12"/></> : <path d="m16 9 5 6m0-6-5 6"/>}</svg>
       </button>}
