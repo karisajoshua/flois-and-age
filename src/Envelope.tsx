@@ -22,7 +22,7 @@ export function Envelope({reduced, onOpening, onComplete}: Props) {
     const select = (selector: string) => el.querySelector(selector);
     timeline.current = gsap.timeline({defaults: {ease: 'sine.inOut'}, onComplete})
       .to(select('.seal'), {opacity: 0, duration: 0.62})
-      .to(select('.envelope-flap'), {yPercent: -110, rotationX: -35, duration: 1.85, ease: 'power2.inOut'}, '-=0.12')
+      .to(select('.envelope-flap'), {rotationX: -180, duration: 2.4, ease: 'power2.inOut'}, '-=0.12')
       .set(select('.envelope-flap'), {zIndex: 0})
       // The bottom of the paper window conceals the card until it reaches the opening.
       .set(select('.paper-card'), {visibility: 'visible'}, '+=0.28')
@@ -37,7 +37,7 @@ export function Envelope({reduced, onOpening, onComplete}: Props) {
       <div className="envelope-crop">
         <div className="envelope-shell">
           <div className="envelope-back"><img src="/assets/envelope/champagne-body.png" alt="" fetchPriority="high"/></div>
-          <div className="envelope-flap"><img className="flap-front" src="/assets/envelope/champagne-flap.png" alt="" fetchPriority="high"/></div>
+          <div className="envelope-flap"><img className="flap-front" src="/assets/envelope/champagne-flap.png" alt="" fetchPriority="high"/><img className="flap-reverse" src="/assets/envelope/champagne-flap.png" alt="" aria-hidden="true"/></div>
           <button type="button" className="seal" onClick={open} disabled={busy.current} aria-label="Open wedding invitation">
             <img src="/assets/envelope/champagne-seal.png" alt="" fetchPriority="high"/>
           </button>

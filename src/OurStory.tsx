@@ -53,6 +53,7 @@ export function OurStory() {
               <img src={photos[index].url} alt={photos[index].caption} decoding="async"/>
             </motion.button>
           </AnimatePresence>
+          <div className="story-frame-ornaments" aria-hidden="true"><img className="story-frame-top" src="/assets/florals/champagne-top-left.png" alt=""/><img className="story-frame-bottom" src="/assets/florals/champagne-bottom-right.png" alt=""/></div>
         </div>
         <div className="story-cinema-dots" aria-label="Choose a photograph">{photos.map((photo,i) => <button key={photo.path} type="button" aria-label={'Photo '+(i+1)} aria-pressed={index===i} onClick={()=>{setIndex(i);setComplete(false);setActive(true);}}/>)}</div>
         <p className="story-photo-note">{String(index+1).padStart(2,'0')} / {String(photos.length).padStart(2,'0')}</p>

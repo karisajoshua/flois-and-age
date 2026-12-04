@@ -546,3 +546,20 @@ html:has(.experience) { scrollbar-gutter: auto; }
 .envelope-hero .seal img {position:static; width:100%; height:auto; object-fit:contain;}
 .envelope-hero .paper-window {inset:0; display:grid; place-items:center; mask-image:none; pointer-events:none;}
 .envelope-hero .paper-card {position:relative; inset:auto; width:min(85vw,55svh,480px); height:auto; aspect-ratio:1000/1094; transform:translateY(155%);}
+
+/* Hinged flap: fixed top edge, no translation. */
+.envelope-hero .envelope-crop {perspective:1400px; perspective-origin:50% 0;}
+.envelope-hero .envelope-shell {transform-style:preserve-3d;}
+.envelope-hero .envelope-flap {transform-origin:50% 0; transform-style:preserve-3d;}
+.envelope-hero .envelope-flap::before {display:none;}
+.envelope-hero .envelope-flap .flap-reverse {transform:rotateY(180deg); filter:saturate(.45) brightness(.94); backface-visibility:hidden;}
+/* Heirloom portrait frame with layered pearl moulding and floral relief. */
+.story-cinema {--frame-inset:clamp(16px,4vw,28px); border-radius:48% 48% 24px 24px / 16% 16% 24px 24px; border:2px solid #c6b7a5; background:linear-gradient(135deg,#fffaf2 0%,#d8c8b6 25%,#f9f3e9 48%,#bfae9c 76%,#fffaf2 100%); box-shadow:0 18px 42px #67544226,inset 0 0 0 3px #fffaf3,inset 0 0 0 6px #cbbca9,inset 0 0 0 10px #f5ebdf; isolation:isolate;}
+.story-cinema::before {content:'';position:absolute;inset:12px;border:1px solid #a99a87;border-radius:inherit;pointer-events:none;z-index:2;}
+.story-cinema-photo {inset:var(--frame-inset);width:calc(100% - 2 * var(--frame-inset));height:calc(100% - 2 * var(--frame-inset));border-radius:42% 42% 12px 12px / 12% 12% 12px 12px;background:#f6eee4;box-shadow:0 0 0 2px #fffaf4,0 0 0 4px #b9aa98;}
+.story-frame-ornaments {position:absolute;inset:0;pointer-events:none;z-index:3;}
+.story-frame-ornaments img {position:absolute;width:clamp(65px,24%,125px);height:auto;filter:saturate(.55) drop-shadow(0 2px 3px #79665438);}
+.story-frame-top {top:0;left:0;}
+.story-frame-bottom {bottom:0;right:0;}
+.story-cinema-dots button::after {border-color:#a99a87;}
+.story-cinema-dots button[aria-pressed=true]::after {background:#a99a87;}
