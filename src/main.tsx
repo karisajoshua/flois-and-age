@@ -246,7 +246,9 @@ function App() {
     </section>}
     {opened && <motion.section className="reveal" initial={reduced ? false : {opacity: 0}} animate={{opacity: 1}}
       transition={{duration: reduced ? 0 : 0.9, ease: 'easeInOut'}}>
-      <article className="invitation" aria-labelledby="invitation-title">
+      <motion.article className="invitation" aria-labelledby="invitation-title"
+        initial={reduced ? false : {y: 24, opacity: 0}} animate={{y: 0, opacity: 1}}
+        transition={{duration: reduced ? 0 : 1.1, ease: [0.22, 1, 0.36, 1]}}>
         <div className="invitation-copy">
           <p className="eyebrow">Together with their families</p>
           <h1 ref={heading} id="invitation-title" tabIndex={-1}>{wedding.names}</h1>
@@ -256,7 +258,7 @@ function App() {
           <p className="year">2027</p>
           <p className="venue">{wedding.venue}</p>
         </div>
-      </article>
+      </motion.article>
       <Countdown/>
 
       <p className="scroll-cue">A new chapter awaits<span aria-hidden="true">⌄</span></p>

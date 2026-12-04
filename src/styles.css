@@ -71,12 +71,6 @@ h1, h2, h3 { font-weight: 400; color: var(--gold); }
 .seal { position: absolute; left: 50%; top: 65%; transform: translate(-50%, -50%); width: 22%; aspect-ratio: 1; padding: 0; border: 0; background: none; z-index: 5; filter: drop-shadow(0 5px 7px #63431540); }
 .seal:disabled { opacity: 1; }
 .seal img { display: block; width: 100%; height: 100%; object-fit: contain; }
-.paper-window { position: absolute; inset: 0 0 calc(4% + 8px); z-index: 2; overflow: hidden; pointer-events: none; }
-.paper-card { position: absolute; left: 18%; top: 1%; width: 64%; aspect-ratio: 1199 / 1312; transform: translateY(107%); visibility: hidden; transform-origin: center; box-shadow: 0 6px 18px #70502430; }
-.paper-card > img { position: absolute; inset: 0; width: 100%; height: 100%; }
-.paper-copy { position: absolute; inset: 25% 12% 19%; display: flex; flex-direction: column; justify-content: center; gap: 9px; text-align: center; font-size: clamp(.75rem, 2.6vw, 1rem); }
-.paper-copy .eyebrow { font-size: .75rem; }
-.paper-copy h2 { font-size: clamp(1.25rem, 5vw, 2rem); line-height: 1.2; }
 .envelope-caption { min-height: 1.5em; font-size: 1rem; font-style: italic; }
 .music { position: fixed; top: max(10px, env(safe-area-inset-top)); right: 12px; z-index: 20; border: 1px solid #b99a61; border-radius: 24px; background: #fff9efed; }
 .music-error { position: fixed; top: 62px; right: 16px; max-width: 240px; z-index: 20; padding: 12px; background: #fff9ef; font-size: .875rem; }
@@ -449,11 +443,6 @@ html:has(.experience) { scrollbar-gutter: stable; }
   clip-path: inset(38% -32% -12% -32% round clamp(14px, 2vw, 28px));
 }
 .envelope-hero .envelope-shell { transform: scale(2.75); transform-origin: 50% 65%; }
-.envelope-hero .paper-window {
-  bottom: 24%;
-  mask-image: linear-gradient(#000 calc(100% - 16px), transparent);
-}
-.envelope-hero .paper-card { transform: translateY(155%); }
 .envelope-hero.is-dissolving {
   position: absolute; inset: 0 0 auto; z-index: 10; pointer-events: none;
   animation: envelope-dissolve 900ms ease-in-out both;
@@ -547,8 +536,6 @@ html:has(.experience) { scrollbar-gutter: stable; }
 .envelope-hero .envelope-flap img {width:100%; height:auto; object-fit:contain; filter:drop-shadow(0 5px 6px #79634c30);}
 .envelope-hero .seal {top:53%; left:50%; width:min(72vw,52svh,460px); height:auto; aspect-ratio:auto; transform:translate(-50%,-28%); border-radius:0; filter:drop-shadow(0 5px 7px #8b77652e);}
 .envelope-hero .seal img {position:static; width:100%; height:auto; object-fit:contain;}
-.envelope-hero .paper-window {inset:0; display:grid; place-items:center; mask-image:none; pointer-events:none;}
-.envelope-hero .paper-card {position:relative; inset:auto; width:min(85vw,55svh,480px); height:auto; aspect-ratio:1000/1094; transform:translateY(155%);}
 
 /* Hinged flap: fixed top edge, no translation. */
 .envelope-hero .envelope-crop {perspective:1400px; perspective-origin:50% 0;}
@@ -556,8 +543,6 @@ html:has(.experience) { scrollbar-gutter: stable; }
 .envelope-hero .envelope-flap {transform-origin:50% 0; transform-style:preserve-3d;}
 .envelope-hero .envelope-flap::before {display:none;}
 .envelope-hero .envelope-flap .flap-reverse {transform:rotateY(180deg); filter:saturate(.45) brightness(.94); backface-visibility:hidden;}
-.envelope-skip {position:absolute; right:max(16px,env(safe-area-inset-right)); bottom:max(16px,env(safe-area-inset-bottom)); z-index:6; border-radius:24px; background:#fff9f0ed;}
-.envelope-stage:has(+ .envelope-skip) .seal {pointer-events:none;}
 /* Heirloom portrait frame with layered pearl moulding and floral relief. */
 .story-cinema {--frame-inset:clamp(16px,4vw,28px); border-radius:48% 48% 24px 24px / 16% 16% 24px 24px; border:2px solid #c6b7a5; background:linear-gradient(135deg,#fffaf2 0%,#d8c8b6 25%,#f9f3e9 48%,#bfae9c 76%,#fffaf2 100%); box-shadow:0 18px 42px #67544226,inset 0 0 0 3px #fffaf3,inset 0 0 0 6px #cbbca9,inset 0 0 0 10px #f5ebdf; isolation:isolate;}
 .story-cinema::before {content:'';position:absolute;inset:12px;border:1px solid #a99a87;border-radius:inherit;pointer-events:none;z-index:2;}
