@@ -1,22 +1,27 @@
-// Provisional copy stays in this file so the confirmed plan can replace it easily.
+// Wording and programme supplied in the couple's wedding invitation.
 export const programme = [
-  {time: '10:00 AM', title: 'Arrival & welcome', description: 'A warm welcome, time to settle in and find your seat.'},
-  {time: '11:00 AM', title: 'Wedding ceremony', description: 'The moment we gather to witness and celebrate our vows.'},
-  {time: '12:30 PM', title: 'Photographs & refreshments', description: 'A little time to capture memories and enjoy one another’s company.'},
-  {time: '1:30 PM', title: 'Reception & meal', description: 'Gather around the table for good food and warm conversation.'},
-  {time: '3:00 PM', title: 'Speeches & cake', description: 'Kind words, happy memories and a sweet moment to share.'},
-  {time: '4:00 PM', title: 'Celebration & farewell', description: 'Time to celebrate together before we say our goodbyes.'},
+  {time: '11:15 AM', title: 'Guest Arrival'},
+  {time: '12:00 PM', title: 'Garden Ceremony'},
+  {time: '12:50 PM', title: 'Cocktails & Photography'},
+  {time: '2:30 PM', title: 'Grand Entrance'},
+  {time: '3:00 PM', title: 'Wedding Reception & Dining'},
+  {time: '3:40 PM', title: 'Speeches & Well Wishes'},
+  {time: '4:45 PM', title: 'Cake Cutting & Champagne Toast'},
+  {time: '5:00 PM', title: 'First Dance'},
+  {time: '5:00 PM onwards', title: 'Music, Dancing & Celebration'},
+  {time: '11:00 PM', title: 'Farewell'},
 ];
 
 export const dressCode = {
-  theme: 'Elegantly dressed. Beautifully together.',
-  men: 'A suit, a collared shirt and a tie, finished with formal shoes.',
-  women: 'An elegant floor-length gown or a sophisticated midi dress, paired with dress shoes or refined flats.',
+  theme: 'Formal Elegance',
+  men: 'Formal suits',
+  women: 'Elegant gowns or dresses',
+  note: 'Kindly reserve white and ivory for the bride.',
 };
 
 export const guestGuidance = [
-  {title: 'A reply for you, or for two', text: 'Please RSVP with your full name. If you are attending as a couple, kindly include your partner’s name in the same response. Each reply covers a maximum of two named guests.'},
-  {title: 'A little time to settle in', text: 'Once the final arrival time is shared, please allow a few extra minutes to find your seat before the ceremony begins.'},
-  {title: 'Be present with us', text: 'Kindly keep phones on silent during the ceremony and follow any photography guidance shared on the day.'},
-  {title: 'Celebrate with care', text: 'Please be considerate of fellow guests, the venue and our hosts, and follow the team’s guidance throughout the celebration.'},
+  {title: 'Guest Attendance', text: 'Due to limited space, we are only able to accommodate guests who have been personally invited by the couple. Unfortunately, we are unable to accommodate additional guests or unconfirmed plus-ones.'},
+  {title: 'Children', text: 'While we adore your little ones, we are only able to accommodate children from our immediate family. We sincerely appreciate your understanding.'},
+  {title: 'Punctuality', text: 'We kindly request that guests arrive at least 30 minutes before the ceremony to ensure a smooth and timely celebration.'},
+  {title: 'RSVP Deadline', text: 'Kindly confirm your attendance by 21 December 2026 to allow us to finalise our seating arrangements and catering requirements.'},
 ];

@@ -2,6 +2,7 @@ import {useEffect, useRef, useState, type FormEvent} from 'react';
 import {motion, useReducedMotion} from 'motion/react';
 import {validateRsvp, type RsvpResponse} from '../shared/rsvp.mjs';
 import {requestJson} from './request';
+import {wedding} from './wedding';
 
 type Confirmation = {saved: true; attending: boolean; guestCount: number};
 const empty: RsvpResponse = {name: '', partnerName: '', email: '', attending: true, dietary: '', song: ''};
@@ -53,9 +54,9 @@ export function Rsvp() {
   }
   return <motion.section id="rsvp" className="detail-sheet rsvp-sheet" aria-labelledby="rsvp-title"
     initial={reduced ? false : {opacity: 0}} whileInView={{opacity: 1}} viewport={{once: true, amount: .12}} transition={{duration: reduced ? 0 : 1.2}}>
-    <p className="eyebrow">A place in our celebration</p>
-    <h2 id="rsvp-title" tabIndex={-1}>Will you join us?</h2>
-    <p className="section-intro">We would love to celebrate with you.<br/>Reply for yourself, or add your partner’s name if you are coming as a couple.</p>
+    <p className="eyebrow">Please respond by {wedding.rsvpDeadline}</p>
+    <h2 id="rsvp-title" tabIndex={-1}>Kindly RSVP</h2>
+    <p className="section-intro">We look forward to celebrating with you!</p>
     {confirmation ? <div className="rsvp-confirmation" role="status">
       <span className="confirmation-mark" aria-hidden="true">✓</span>
       <h3 ref={confirmedHeading} tabIndex={-1}>{confirmation.attending ? 'We can’t wait to celebrate with you' : 'Thank you for letting us know'}</h3>
@@ -64,26 +65,27 @@ export function Rsvp() {
       <button className="quiet" onClick={() => {setConfirmation(null); setError('');}}>Edit my response</button>
     </div> : <form className="rsvp-form" onSubmit={submit} aria-busy={busy}>
       {existing && <p className="saved-response">Your saved response is below. You can update it here.</p>}
-      <label htmlFor="guest-name">Your full name</label>
-      <input id="guest-name" autoComplete="name" required minLength={2} maxLength={100} value={form.name} onChange={e => update('name', e.target.value)}/>
+      <label htmlFor="guest-name">First and last name</label>
+      <input id="guest-name" autoComplete="name" placeholder="Enter your full name" required minLength={2} maxLength={100} value={form.name} onChange={e => update('name', e.target.value)}/>
       <label className="couple-choice"><input type="checkbox" checked={couple} onChange={e => setCouple(e.target.checked)}/>We are responding as a couple</label>
-      {couple && <div className="partner-field"><label htmlFor="partner-name">Your partner’s full name</label><input id="partner-name" autoComplete="off" required minLength={2} maxLength={100} value={form.partnerName} onChange={e => update('partnerName', e.target.value)}/><p className="field-help">One additional name. This response covers both of you.</p></div>}
+      {couple && <div className="partner-field"><label htmlFor="partner-name">Your partner’s full name</label><input id="partner-name" autoComplete="off" required minLength={2} maxLength={100} value={form.partnerName} onChange={e => update('partnerName', e.target.value)}/><p className="field-help">Only include a partner who has been personally invited by the couple.</p></div>}
       <label htmlFor="guest-email">Email address</label>
       <input id="guest-email" type="email" autoComplete="email" inputMode="email" required maxLength={254} value={form.email} onChange={e => update('email', e.target.value)} aria-describedby="email-help"/>
       <p id="email-help" className="field-help">One email per response. Return on this browser to make changes.</p>
       <fieldset><legend>Will you be joining us?</legend>
-        <label className="attendance-choice"><input type="radio" name="attendance" required value="yes" checked={attendance === 'yes'} onChange={e => setAttendance(e.target.value)}/>Yes, {couple ? 'we' : 'I'} will be there to celebrate!</label>
-        <label className="attendance-choice"><input type="radio" name="attendance" required value="no" checked={attendance === 'no'} onChange={e => setAttendance(e.target.value)}/>No, but {couple ? 'we' : 'I'} will be celebrating from afar.</label>
+        <label className="attendance-choice"><input type="radio" name="attendance" required value="yes" checked={attendance === 'yes'} onChange={e => setAttendance(e.target.value)}/>Joyfully accepts</label>
+        <label className="attendance-choice"><input type="radio" name="attendance" required value="no" checked={attendance === 'no'} onChange={e => setAttendance(e.target.value)}/>Regretfully declines</label>
       </fieldset>
       {attendance === 'yes' && <>
         <label htmlFor="guest-dietary">Dietary requirements <span>(optional)</span></label>
-        <textarea id="guest-dietary" maxLength={500} value={form.dietary} onChange={e => update('dietary', e.target.value)} placeholder="Please let us know of any allergies or dietary needs."/>
+        <p className="field-help" id="dietary-help">Please indicate any dietary requirements, food allergies or intolerances so that we can make the necessary arrangements with our catering team.</p>
+        <textarea id="guest-dietary" maxLength={500} value={form.dietary} onChange={e => update('dietary', e.target.value)} aria-describedby="dietary-help" placeholder="Please specify any food allergies or additional dietary requirements."/>
         <label htmlFor="guest-song">Dance floor request <span>(optional)</span></label>
         <input id="guest-song" maxLength={200} value={form.song} onChange={e => update('song', e.target.value)} placeholder="What song will get you dancing?"/>
       </>}
       {availability !== 'ready' && <div className="rsvp-notice" role="status">{availability === 'loading' ? 'Preparing your RSVP…' : <>RSVP is temporarily unavailable. Your response has not been sent. <button type="button" className="quiet" onClick={() => void load()}>Try again</button></>}</div>}
       {error && <p className="rsvp-error" role="alert">{error}</p>}
-      <button className="primary" type="submit" disabled={busy || availability !== 'ready'}>{busy ? 'Saving your response…' : existing ? 'Update my RSVP' : 'Send my RSVP'}</button>
+      <button className="primary" type="submit" disabled={busy || availability !== 'ready'}>{busy ? 'Saving your response…' : existing ? 'Update my RSVP' : 'Submit RSVP'}</button>
     </form>}
     <dialog ref={thankYou} className="rsvp-thank-you" aria-labelledby="thanks-title" onClose={()=>setShowThanks(false)}>
       <img src="/assets/branding/monogram-fa.png" alt="" width="100" height="100"/>

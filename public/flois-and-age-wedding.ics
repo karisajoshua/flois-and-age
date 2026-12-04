@@ -9,6 +9,7 @@ DTSTART;VALUE=DATE:20270109
 DTEND;VALUE=DATE:20270110
 SUMMARY:Flois & Åge Wedding
 LOCATION:Glee Hotel\, Nairobi\, Kenya
-DESCRIPTION:Wedding day. Ceremony time is to be confirmed.
+DESCRIPTION:Guest arrival: 11:15 AM. Garden ceremony: 12:00 PM.
+  Nairobi time.
 END:VEVENT
 END:VCALENDAR

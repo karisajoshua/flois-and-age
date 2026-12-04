@@ -1,6 +1,7 @@
 import {useEffect, useState, useRef} from 'react';
 import {motion, useReducedMotion} from 'motion/react';
 import {requestJson} from './request';
+import {wedding} from './wedding';
 export type StoryPhoto = {path: string; caption: string; url?: string};
 export type Story = {title: string; body: string; photos: StoryPhoto[]; published: boolean};
 export function OurStory() {
@@ -48,7 +49,7 @@ export function OurStory() {
     return () => {document.documentElement.style.overflow = previous; document.removeEventListener('keydown', onKey);};
   }, [selected]);
   return <motion.section className="our-story" aria-labelledby="our-story-title" initial={reduced ? false : {opacity: 0, y: 20}} whileInView={{opacity: 1, y: 0}} viewport={{once: true, amount: .1}} transition={{duration: reduced ? 0 : 1.4}}>
-    <div className="story-heading"><p className="eyebrow">Flois &amp; Åge</p><h2 id="our-story-title">{story?.title || 'Our story'}</h2><span className="story-rule" aria-hidden="true"/></div>
+    <div className="story-heading"><p className="eyebrow">Flois &amp; Åge</p><h2 id="our-story-title">{story?.title || wedding.storyTitle}</h2><span className="story-rule" aria-hidden="true"/></div>
     <div className="story-editorial">
       <div className="story-artwork">
         <div ref={stage} className="story-cinema" data-story-complete={complete || !!reduced ? 'true' : 'false'}>
@@ -70,7 +71,7 @@ export function OurStory() {
         <p className="story-photo-note">{String(index+1).padStart(2,'0')} / {String(photos.length).padStart(2,'0')}</p>
       </div>
       <div className="story-prose"><span className="story-number" aria-hidden="true">01 / Forever begins</span>
-        {story?.body ? story.body.split(/\n\s*\n/).map((paragraph, i) => <p key={i}>{paragraph}</p>) : <><h3>Every love story is beautiful.<br/><em>Welcome to ours.</em></h3><p>With love and joy, we invite you to share in our wedding day.</p><p>We look forward to the next chapter — and to celebrating it with you.</p></>}
+        {story?.body ? story.body.split(/\n\s*\n/).map((paragraph, i) => <p key={i}>{paragraph}</p>) : <><h3>A lifetime of<br/><em>choosing each other</em></h3>{wedding.story.map(paragraph => <p key={paragraph}>{paragraph}</p>)}</>}
         <p className="story-signature">Flois &amp; Åge</p>
       </div>
     </div>
