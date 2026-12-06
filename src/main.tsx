@@ -140,7 +140,8 @@ function App() {
       last = now;
       if (!document.hidden) {
         elapsed += dt;
-        if (elapsed > 3000) {
+        // Let the staggered introduction settle before guided scrolling begins.
+        if (elapsed > 4500) {
           if (position >= end - 1) { stop(); return; }
           const pauseAt = galleryTop - Math.max(16, (window.innerHeight - galleryHeight) / 2);
           const destination = gallery && gallery.dataset.storyComplete !== 'true' ? Math.min(end, pauseAt) : end;
@@ -245,6 +246,12 @@ function App() {
     resumeMusic();
   }
 
+  const enterWords = (delay: number, rise = 14) => ({
+    initial: reduced ? false as const : {opacity: 0, y: rise},
+    animate: {opacity: 1, y: 0},
+    transition: {duration: reduced ? 0 : 1.05, delay: reduced ? 0 : delay, ease: [0.22, 1, 0.36, 1] as const},
+  });
+
   return <main className="experience">
     {wedding.music && <audio key="wedding-soundtrack" ref={audio} src={wedding.music} loop preload="auto"
       onPlaying={musicPlaying} onPause={musicPaused} onCanPlay={resumeMusic} onEnded={resumeMusic}
@@ -285,19 +292,16 @@ function App() {
     </section>}
     {opened && <motion.section className="reveal" initial={reduced ? false : {opacity: 0}} animate={{opacity: 1}}
       transition={{duration: reduced ? 0 : 0.9, ease: 'easeInOut'}}>
-      <motion.article className="invitation" aria-labelledby="invitation-title"
-        initial={reduced ? false : {y: 24, opacity: 0}} animate={{y: 0, opacity: 1}}
-        transition={{duration: reduced ? 0 : 1.1, ease: [0.22, 1, 0.36, 1]}}>
+      <article className="invitation" aria-labelledby="invitation-title">
         <div className="invitation-copy">
-          <p className="eyebrow">We’re getting married</p>
-          <h1 ref={heading} id="invitation-title" tabIndex={-1}>{wedding.names}</h1>
-          <p className="invitation-welcome">A lifetime of<br/>choosing each other</p>
-          <img className="invitation-divider" src={asset('ornaments/gold-divider.png')} alt="" width="200" height="60"/>
-          <p className="date">Saturday, 9 January</p>
-          <p className="year">2027</p>
-          <p className="venue">Nairobi, Kenya</p>
+          <motion.p className="eyebrow" {...enterWords(0.12)}>We’re getting married</motion.p>
+          <motion.h1 ref={heading} id="invitation-title" tabIndex={-1} {...enterWords(0.34, 22)}>{wedding.names}</motion.h1>
+          <motion.p className="invitation-welcome" {...enterWords(0.72)}>A lifetime of<br/>choosing each other</motion.p>
+          <motion.p className="date" {...enterWords(1.08)}>Saturday, 9 January</motion.p>
+          <motion.p className="year" {...enterWords(1.28)}>2027</motion.p>
+          <motion.p className="venue" {...enterWords(1.48)}>Nairobi, Kenya</motion.p>
         </div>
-      </motion.article>
+      </article>
       <Countdown/>
 
       <section aria-labelledby="welcome-title">

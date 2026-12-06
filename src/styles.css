@@ -76,14 +76,24 @@ h1, h2, h3 { font-weight: 400; color: var(--gold); }
 .music-error { position: fixed; top: 62px; right: 16px; max-width: 240px; z-index: 20; padding: 12px; background: #fff9ef; font-size: .875rem; }
 .reveal { padding: max(30px, env(safe-area-inset-top)) 16px max(24px, env(safe-area-inset-bottom)); text-align: center; }
 .invitation {
-  width: min(100%, 610px); aspect-ratio: 1199 / 1312; margin: 0 auto;
-  background: none; position: relative; isolation: isolate;
-  display: flex; align-items: center; justify-content: center; filter: drop-shadow(0 14px 28px #694b2525);
+  width: min(100%, 760px); min-height: calc(100svh - max(30px, env(safe-area-inset-top))); margin: 0 auto;
+  position: relative; display: flex; align-items: center; justify-content: center; color: #594936;
 }
-.invitation-copy { width: 73%; padding: 22% 0 17%; display: flex; flex-direction: column; align-items: center; gap: 16px; }
-.invitation h1 { font-size: clamp(2.25rem, 6.6vw, 4.1rem); line-height: 1.15; }
-.invitation-welcome { font-size: 1.125rem; line-height: 1.55; font-style: italic; }
-.invitation-divider { width: 160px; height: 40px; object-fit: contain; }
+.invitation-copy {
+  width: 100%; padding: clamp(56px, 11svh, 112px) clamp(8px, 3vw, 28px);
+  display: flex; flex-direction: column; align-items: center; gap: clamp(16px, 2.4svh, 24px);
+}
+.invitation .eyebrow { letter-spacing: .2em; }
+.invitation h1 { font-size: clamp(2.7rem, 10vw, 5.6rem); line-height: 1.12; letter-spacing: -.025em; color: #705c49; }
+.invitation-welcome { font-size: clamp(1.15rem, 2.3vw, 1.5rem); line-height: 1.7; font-style: italic; }
+.invitation .date { margin-top: clamp(12px, 2svh, 24px); }
+.invitation .year { letter-spacing: .34em; padding-left: .34em; }
+.invitation .venue { font-size: 1rem; letter-spacing: .12em; }
+@media (max-height: 540px) {
+  .invitation-copy { padding-block: 32px; gap: 12px; }
+  .invitation h1 { font-size: clamp(2.6rem, 8vw, 3.8rem); }
+  .invitation .date { margin-top: 4px; }
+}
 .date { font-size: clamp(1.25rem, 3.5vw, 1.8rem); }
 .year { font-size: 1.25rem; letter-spacing: .3em; }
 .venue { font-size: 1.125rem; line-height: 1.5; }
@@ -113,11 +123,6 @@ h1, h2, h3 { font-weight: 400; color: var(--gold); }
 .signature { font-size: 2.5rem; color: var(--gold); }
 
 @media (max-width: 600px) {
-  .invitation { min-height: 0; aspect-ratio: auto; background-size: 100% 100%; }
-  .invitation-copy { width: 75%; padding: 26% 0 24%; gap: 14px; }
-  .invitation .eyebrow { font-size: .75rem; letter-spacing: .1em; }
-  .invitation h1 { font-size: 2.2rem; }
-  .invitation-divider { width: 130px; height: 30px; }
   .album-spread { aspect-ratio: auto; }
   .spread-art { display: none; }
   .spread-content { position: relative; inset: auto; display: flex; flex-direction: column; gap: 12px; }
@@ -375,15 +380,13 @@ h1, h2, h3 { font-weight: 400; color: var(--gold); }
 
 /* Champagne-pearl artwork treatment. Original image files remain unchanged. */
 :root { --champagne-artwork: saturate(.28) brightness(1.12) contrast(.88); }
-img[src*="/branding/monogram-fa"], img[src*="/envelope/wax-seal"], img[src*="/ornaments/"], .chapter-ornament, .invitation-divider, .detail-ornament {
+img[src*="/branding/monogram-fa"], img[src*="/envelope/wax-seal"], img[src*="/ornaments/"], .chapter-ornament, .detail-ornament {
   filter: var(--champagne-artwork);
 }
 .seal { filter: drop-shadow(0 5px 7px #8b77652e); }
 
 /* Match the emerging invitation stationery to the champagne emblem. */
 img[src*="/stationery/invitation-card"] { filter: var(--champagne-artwork); }
-
-.invitation::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: url('/assets/optimized/stationery/invitation-card.webp') center / 100% 100% no-repeat; filter: var(--champagne-artwork); }
 
 .intro-chapter { isolation:isolate; }
 .intro-floral { position:absolute; width:min(48vw, 340px, 34svh); height:auto; pointer-events:none; z-index:-1; object-fit:contain; }
