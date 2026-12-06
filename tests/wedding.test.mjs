@@ -31,7 +31,7 @@ test('directions name the confirmed venue and omit guest location', () => {
 });
 
 test('every referenced artwork exists and introductory artwork fits the asset budget', () => {
-  const sources = ['main.tsx','Envelope.tsx','Storybook.tsx','styles.css'].map(name =>
+  const sources = ['main.tsx','Envelope.tsx','Storybook.tsx','Rsvp.tsx','styles.css'].map(name =>
     readFileSync(new URL(`../src/${name}`, import.meta.url), 'utf8')).join('\n');
   const references = [...sources.matchAll(/asset\('([^']+)'\)/g)].map(match => asset(match[1]));
   const cssReferences = [...sources.matchAll(/url\('([^']+)'\)/g)].map(match => match[1]);
