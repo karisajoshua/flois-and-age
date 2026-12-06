@@ -10,10 +10,11 @@
 }
 * { box-sizing: border-box; }
 html { scrollbar-gutter: stable; }
-body { margin: 0; min-width: 280px; }
+body { margin: 0; min-width: 0; }
 button, a { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
 button { font: inherit; cursor: pointer; }
 button:disabled { cursor: default; opacity: .55; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
 button:focus-visible, a:focus-visible { outline: 3px solid #78501e; outline-offset: 5px; }
 p, h1, h2, h3 { margin: 0; }
 h1, h2, h3 { font-weight: 400; color: var(--gold); }
@@ -81,18 +82,24 @@ h1, h2, h3 { font-weight: 400; color: var(--gold); }
 }
 .invitation-copy {
   width: 100%; padding: clamp(56px, 11svh, 112px) clamp(8px, 3vw, 28px);
-  display: flex; flex-direction: column; align-items: center; gap: clamp(16px, 2.4svh, 24px);
+  display: flex; flex-direction: column; align-items: center; gap: clamp(24px, 3.6svh, 36px); text-align: center;
 }
 .invitation .eyebrow { letter-spacing: .2em; }
-.invitation h1 { font-size: clamp(2.7rem, 10vw, 5.6rem); line-height: 1.12; letter-spacing: -.025em; color: #705c49; }
+.invitation h1 { display: flex; align-items: center; justify-content: center; gap: .2em; font-size: clamp(2.7rem, 10vw, 5.6rem); line-height: 1.12; letter-spacing: -.025em; color: #705c49; }
+.invitation h1 > span { display: block; }
+.invitation .invitation-ampersand { font-size: .56em; font-style: italic; letter-spacing: 0; }
 .invitation-welcome { font-size: clamp(1.15rem, 2.3vw, 1.5rem); line-height: 1.7; font-style: italic; }
-.invitation .date { margin-top: clamp(12px, 2svh, 24px); }
+.invitation-date { display: grid; justify-items: center; gap: 8px; margin-top: 4px; }
 .invitation .year { letter-spacing: .34em; padding-left: .34em; }
-.invitation .venue { font-size: 1rem; letter-spacing: .12em; }
+.invitation .venue { font-size: 1rem; letter-spacing: .12em; margin-top: 8px; }
+@media (max-width: 480px) and (min-height: 600px) {
+  .invitation h1 { flex-direction: column; gap: .06em; font-size: clamp(3.2rem, 15vw, 4.5rem); }
+  .invitation .invitation-ampersand { font-size: .42em; }
+}
 @media (max-height: 540px) {
   .invitation-copy { padding-block: 32px; gap: 12px; }
   .invitation h1 { font-size: clamp(2.6rem, 8vw, 3.8rem); }
-  .invitation .date { margin-top: 4px; }
+  .invitation-date { gap: 5px; margin-top: 0; }
 }
 .date { font-size: clamp(1.25rem, 3.5vw, 1.8rem); }
 .year { font-size: 1.25rem; letter-spacing: .3em; }
@@ -160,7 +167,11 @@ h1, h2, h3 { font-weight: 400; color: var(--gold); }
 .detail-sheet > * { position: relative; }
 .detail-sheet h2 { font-size: clamp(2rem, 5vw, 3rem); line-height: 1.2; margin: 12px 0; }
 .detail-sheet h3 { font-size: 1.5rem; line-height: 1.35; }
-.section-intro { font-size: 1.125rem; line-height: 1.75; max-width: 620px; margin: 18px auto 28px; }
+.section-intro { font-size: 1.125rem; line-height: 1.75; max-width: 620px; margin: 18px auto 28px; text-wrap: pretty; }
+.welcome-message { max-width: 620px; margin: clamp(64px, 10vw, 100px) auto 48px; padding-inline: 12px; text-align: center; }
+.welcome-verse { margin-top: 30px; }
+.welcome-verse p { max-width: 43ch; margin: 18px auto; font-size: clamp(1.125rem, 2.1vw, 1.3rem); line-height: 1.85; text-wrap: balance; }
+.thank-you .section-intro { max-width: 44ch; text-wrap: balance; }
 .provisional-label { display: inline-block; border: 1px solid #bda268; border-radius: 20px; padding: 6px 12px; font-size: .875rem; line-height: 1.5; background: #f7ecd6; }
 .programme-list { list-style: none; text-align: left; padding: 0; margin: 32px auto 0; max-width: 600px; }
 .programme-list li { position: relative; display: grid; grid-template-columns: 22px 1fr; gap: 14px; padding-bottom: 28px; }
@@ -240,8 +251,10 @@ h1, h2, h3 { font-weight: 400; color: var(--gold); }
 .story-initials { font-size: clamp(3rem, 9vw, 6rem); color: #795626; }
 .story-photo-note { padding: 18px 10px 6px; text-align: center; font-style: italic; line-height: 1.5; }
 .story-number { text-transform: uppercase; letter-spacing: .14em; font-size: .75rem; display: block; margin-bottom: 24px; }
+.story-prose { text-align: center; }
+.story-prose .story-number { display: inline-block; }
 .story-prose h3 { font-size: clamp(1.8rem, 3.5vw, 2.5rem); line-height: 1.35; }
-.story-prose p { font-size: 1.1rem; line-height: 1.9; margin: 20px 0; white-space: pre-line; overflow-wrap: anywhere; }
+.story-prose p { font-size: 1.1rem; line-height: 1.9; margin: 20px 0; white-space: pre-line; overflow-wrap: anywhere; text-wrap: pretty; }
 .story-prose .story-signature { font-size: 2rem; font-style: italic; color: #795626; margin-top: 30px; }
 .story-gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 70px; }
 .story-gallery figure { min-width: 0; margin: 0; background: #fffaf0; border: 1px solid #dcc69c; padding: 8px; }
@@ -338,10 +351,12 @@ h1, h2, h3 { font-weight: 400; color: var(--gold); }
 .experience .floating-calendar:focus-visible { outline:2px solid #795422; outline-offset:4px; }
 
 .live-countdown { width:min(92%,520px); margin:clamp(24px,5vw,48px) auto; text-align:center; }
-.countdown-units { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:clamp(5px,2vw,14px); margin-top:16px; }
+.countdown-units { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:clamp(5px,2vw,14px); margin-top:20px; perspective:900px; }
 .countdown-unit { display:flex; flex-direction:column; align-items:center; padding:14px 2px; border:1px solid #bda16a; border-radius:12px; background:#fffaf0b3; color:#795422; }
 .countdown-unit strong { font-size:clamp(1.7rem,6vw,3rem); font-weight:400; font-variant-numeric:tabular-nums; line-height:1.2; }
-.countdown-unit span { font-size:clamp(.65rem,2.5vw,.85rem); letter-spacing:.04em; margin-top:5px; }
+.countdown-number { display:block; position:relative; width:3ch; height:1.2em; overflow:hidden; overflow:clip; }
+.countdown-digit { position:absolute; inset:0; display:block; }
+.countdown-label { font-size:clamp(.65rem,2.5vw,.85rem); letter-spacing:.04em; margin-top:5px; }
 
 .wedding-confetti { position:fixed; inset:0; z-index:120; overflow:hidden; pointer-events:none; }
 .wedding-confetti span { position:absolute; top:-20px; opacity:0; animation:wedding-confetti-fall 3.4s ease-in both; }

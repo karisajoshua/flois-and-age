@@ -2,6 +2,7 @@ import {useEffect, useState, useRef} from 'react';
 import {motion, useReducedMotion} from 'motion/react';
 import {requestJson} from './request';
 import {wedding} from './wedding';
+import {enterOnView, entranceEase} from './entrance';
 export type StoryPhoto = {path: string; caption: string; url?: string};
 export type Story = {title: string; body: string; photos: StoryPhoto[]; published: boolean};
 export function OurStory() {
@@ -49,7 +50,12 @@ export function OurStory() {
     return () => {document.documentElement.style.overflow = previous; document.removeEventListener('keydown', onKey);};
   }, [selected]);
   return <motion.section className="our-story" aria-labelledby="our-story-title" initial={reduced ? false : {opacity: 0, y: 20}} whileInView={{opacity: 1, y: 0}} viewport={{once: true, amount: .1}} transition={{duration: reduced ? 0 : 1.4}}>
-    <div className="story-heading"><p className="eyebrow">Flois &amp; Åge</p><h2 id="our-story-title">{story?.title || wedding.storyTitle}</h2><span className="story-rule" aria-hidden="true"/></div>
+    <div className="story-heading">
+      <motion.p className="eyebrow" {...enterOnView(reduced)}>Flois &amp; Åge</motion.p>
+      <motion.h2 id="our-story-title" {...enterOnView(reduced, 0.1)}>{story?.title || wedding.storyTitle}</motion.h2>
+      <motion.span className="story-rule" aria-hidden="true" initial={reduced ? false : {scaleX: 0}} whileInView={{scaleX: 1}}
+        viewport={{once: true}} transition={{duration: reduced ? 0 : 1.1, delay: reduced ? 0 : 0.2, ease: entranceEase}}/>
+    </div>
     <div className="story-editorial">
       <div className="story-artwork">
         <div ref={stage} className="story-cinema" data-story-complete={complete || !!reduced ? 'true' : 'false'}>
@@ -70,9 +76,9 @@ export function OurStory() {
         <div className="story-cinema-dots" aria-label="Choose a photograph">{photos.map((photo,i) => <button key={photo.path} type="button" aria-label={'Photo '+(i+1)} aria-pressed={index===i} disabled={!readyPhotos.has(i)} onClick={()=>{if (i !== index) {setPreviousIndex(index);setIndex(i);}setComplete(false);setActive(true);}}/>)}</div>
         <p className="story-photo-note">{String(index+1).padStart(2,'0')} / {String(photos.length).padStart(2,'0')}</p>
       </div>
-      <div className="story-prose"><span className="story-number" aria-hidden="true">01 / Forever begins</span>
-        {story?.body ? story.body.split(/\n\s*\n/).map((paragraph, i) => <p key={i}>{paragraph}</p>) : <><h3>A lifetime of<br/><em>choosing each other</em></h3>{wedding.story.map(paragraph => <p key={paragraph}>{paragraph}</p>)}</>}
-        <p className="story-signature">Flois &amp; Åge</p>
+      <div className="story-prose"><motion.span className="story-number" aria-hidden="true" {...enterOnView(reduced)}>01 / Forever begins</motion.span>
+        {story?.body ? story.body.split(/\n\s*\n/).map((paragraph, i) => <motion.p {...enterOnView(reduced, 0.08)} key={i}>{paragraph}</motion.p>) : <><motion.h3 {...enterOnView(reduced, 0.1)}>A lifetime of<br/><em>choosing each other</em></motion.h3>{wedding.story.map(paragraph => <motion.p {...enterOnView(reduced, 0.08)} key={paragraph}>{paragraph}</motion.p>)}</>}
+        <motion.p className="story-signature" {...enterOnView(reduced, 0.12)}>Flois &amp; Åge</motion.p>
       </div>
     </div>
     {selected && <dialog className="photo-lightbox" ref={node => {if (node && !node.open) node.showModal();}} onCancel={() => setSelected(null)} onClick={e => {if (e.target === e.currentTarget) setSelected(null);}} aria-label="Wedding photograph"><button className="lightbox-close" autoFocus onClick={() => setSelected(null)}>Close photo</button><img src={selected.url} alt={selected.caption}/><p>{selected.caption}</p></dialog>}

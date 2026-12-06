@@ -1,8 +1,9 @@
 import {OurStory} from './OurStory';
 import {StrictMode, Suspense, lazy, useEffect, useRef, useState} from 'react';
 import {createRoot} from 'react-dom/client';
-import {motion, useReducedMotion} from 'motion/react';
+import {AnimatePresence, motion, useReducedMotion} from 'motion/react';
 import {asset, wedding} from './wedding';
+import {enterOnView, entranceEase} from './entrance';
 import {Envelope} from './Envelope';
 import {EventDetails} from './EventDetails';
 import {Rsvp} from './Rsvp';
@@ -11,6 +12,7 @@ import './styles.css';
 const Admin = lazy(() => import('./Admin').then(module => ({default: module.Admin})));
 
 function Countdown() {
+  const reduced = useReducedMotion();
   const remaining = () => Math.max(0, Math.floor((Date.parse(wedding.date + 'T00:00:00+03:00') - Date.now()) / 1000));
   const [seconds, setSeconds] = useState(remaining);
   useEffect(() => {
@@ -24,9 +26,26 @@ function Countdown() {
     ['Seconds', seconds % 60],
   ] as const;
   return <section className="live-countdown" aria-label="Countdown to the wedding day">
-    <p className="eyebrow">{seconds > 0 ? 'Countdown To Our Special Day' : 'Our wedding day has arrived'}</p>
+    <motion.p className="eyebrow" {...enterOnView(reduced)}>{seconds > 0 ? 'Countdown To Our Special Day' : 'Our wedding day has arrived'}</motion.p>
     <div className="countdown-units" role="timer" aria-live="off">
-      {units.map(([label, value]) => <div className="countdown-unit" key={label}><strong>{String(value).padStart(2, '0')}</strong><span>{label}</span></div>)}
+      {units.map(([label, value], index) => <motion.div className="countdown-unit" key={label}
+        initial={reduced ? false : {opacity: 0, y: 26, rotateX: 14, scale: 0.96}}
+        whileInView={{opacity: 1, y: 0, rotateX: 0, scale: 1}}
+        viewport={{once: true, amount: 0.35}}
+        transition={{duration: reduced ? 0 : 0.9, delay: reduced ? 0 : index * 0.13, ease: entranceEase}}>
+        <strong className="countdown-number">
+          <span className="sr-only">{String(value).padStart(2, '0')}</span>
+          <AnimatePresence initial={false}>
+            <motion.span className="countdown-digit" key={value} aria-hidden="true"
+              initial={reduced ? false : {opacity: 0, y: '45%'}} animate={{opacity: 1, y: 0}}
+              exit={reduced ? {opacity: 0} : {opacity: 0, y: '-45%'}}
+              transition={{duration: reduced ? 0 : 0.3, ease: entranceEase}}>
+              {String(value).padStart(2, '0')}
+            </motion.span>
+          </AnimatePresence>
+        </strong>
+        <span className="countdown-label">{label}</span>
+      </motion.div>)}
     </div>
   </section>;
 }
@@ -249,7 +268,7 @@ function App() {
   const enterWords = (delay: number, rise = 14) => ({
     initial: reduced ? false as const : {opacity: 0, y: rise},
     animate: {opacity: 1, y: 0},
-    transition: {duration: reduced ? 0 : 1.05, delay: reduced ? 0 : delay, ease: [0.22, 1, 0.36, 1] as const},
+    transition: {duration: reduced ? 0 : 1.05, delay: reduced ? 0 : delay, ease: entranceEase},
   });
 
   return <main className="experience">
@@ -295,33 +314,41 @@ function App() {
       <article className="invitation" aria-labelledby="invitation-title">
         <div className="invitation-copy">
           <motion.p className="eyebrow" {...enterWords(0.12)}>We’re getting married</motion.p>
-          <motion.h1 ref={heading} id="invitation-title" tabIndex={-1} {...enterWords(0.34, 22)}>{wedding.names}</motion.h1>
-          <motion.p className="invitation-welcome" {...enterWords(0.72)}>A lifetime of<br/>choosing each other</motion.p>
-          <motion.p className="date" {...enterWords(1.08)}>Saturday, 9 January</motion.p>
-          <motion.p className="year" {...enterWords(1.28)}>2027</motion.p>
-          <motion.p className="venue" {...enterWords(1.48)}>Nairobi, Kenya</motion.p>
+          <h1 ref={heading} id="invitation-title" tabIndex={-1} aria-label={wedding.names}>
+            <motion.span aria-hidden="true" {...enterWords(0.3, 22)}>{wedding.names.split(' & ')[0]}</motion.span>
+            <motion.span className="invitation-ampersand" aria-hidden="true" {...enterWords(0.48, 10)}>&amp;</motion.span>
+            <motion.span aria-hidden="true" {...enterWords(0.66, 22)}>{wedding.names.split(' & ')[1]}</motion.span>
+          </h1>
+          <motion.p className="invitation-welcome" {...enterWords(0.96)}>A lifetime of<br/>choosing each other</motion.p>
+          <div className="invitation-date">
+            <motion.p className="date" {...enterWords(1.22)}>Saturday, 9 January</motion.p>
+            <motion.p className="year" {...enterWords(1.4)}>2027</motion.p>
+            <motion.p className="venue" {...enterWords(1.58)}>Nairobi, Kenya</motion.p>
+          </div>
         </div>
       </article>
       <Countdown/>
 
-      <section aria-labelledby="welcome-title">
-        <h2 className="eyebrow" id="welcome-title">Dear Family &amp; Friends</h2>
-        {wedding.welcome.map(paragraph => <p className="section-intro" key={paragraph}>{paragraph}</p>)}
+      <section className="welcome-message" aria-labelledby="welcome-title">
+        <motion.h2 className="eyebrow" id="welcome-title" {...enterOnView(reduced)}>Dear Family &amp; Friends</motion.h2>
+        {wedding.welcome.map(paragraph => <div className="welcome-verse" key={paragraph}>
+          {paragraph.match(/[^.!?]+[.!?]*/g)?.map(sentence => <motion.p {...enterOnView(reduced, 0.08)} key={sentence}>{sentence.trim()}</motion.p>)}
+        </div>)}
       </section>
 
-      <p className="scroll-cue">A new chapter awaits<span aria-hidden="true">⌄</span></p>
+      <motion.p className="scroll-cue" {...enterOnView(reduced)}>A new chapter awaits<span aria-hidden="true">⌄</span></motion.p>
       <OurStory/>
       <EventDetails/>
       <Rsvp/>
-      <footer className="thank-you">
-        <h2>Get in Touch</h2>
-        <p className="section-intro">Should you have any questions regarding our wedding celebration, please feel free to contact us.</p>
-        <p className="section-intro">We cannot wait to celebrate with you and create memories that we will cherish for a lifetime.</p>
+      <motion.footer className="thank-you" {...enterOnView(reduced)}>
+        <motion.h2 {...enterOnView(reduced)}>Get in Touch</motion.h2>
+        <motion.p className="section-intro" {...enterOnView(reduced, 0.08)}>Should you have any questions regarding our wedding celebration, please feel free to contact us.</motion.p>
+        <motion.p className="section-intro" {...enterOnView(reduced, 0.08)}>We cannot wait to celebrate with you and create memories that we will cherish for a lifetime.</motion.p>
         <img src={asset('ornaments/gold-hearts.png')} alt="" loading="lazy" width="90" height="70"/>
-        <p className="eyebrow">With love</p>
-        <p className="signature">{wedding.names}</p>
+        <motion.p className="eyebrow" {...enterOnView(reduced)}>With love</motion.p>
+        <motion.p className="signature" {...enterOnView(reduced, 0.12)}>{wedding.names}</motion.p>
         <button className="quiet" onClick={replay}>Replay invitation</button>
-      </footer>
+      </motion.footer>
     </motion.section>}
   </main>;
 }

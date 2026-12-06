@@ -3,6 +3,7 @@ import {motion, useReducedMotion} from 'motion/react';
 import {validateRsvp, type RsvpResponse} from '../shared/rsvp.mjs';
 import {requestJson} from './request';
 import {wedding} from './wedding';
+import {enterOnView} from './entrance';
 
 type Confirmation = {saved: true; attending: boolean; guestCount: number};
 const empty: RsvpResponse = {name: '', partnerName: '', email: '', attending: true, dietary: '', song: ''};
@@ -54,9 +55,9 @@ export function Rsvp() {
   }
   return <motion.section id="rsvp" className="detail-sheet rsvp-sheet" aria-labelledby="rsvp-title"
     initial={reduced ? false : {opacity: 0}} whileInView={{opacity: 1}} viewport={{once: true, amount: .12}} transition={{duration: reduced ? 0 : 1.2}}>
-    <p className="eyebrow">Please respond by {wedding.rsvpDeadline}</p>
-    <h2 id="rsvp-title" tabIndex={-1}>Kindly RSVP</h2>
-    <p className="section-intro">We look forward to celebrating with you!</p>
+    <motion.p className="eyebrow" {...enterOnView(reduced)}>Please respond by {wedding.rsvpDeadline}</motion.p>
+    <motion.h2 id="rsvp-title" tabIndex={-1} {...enterOnView(reduced, 0.1)}>Kindly RSVP</motion.h2>
+    <motion.p className="section-intro" {...enterOnView(reduced, 0.16)}>We look forward to celebrating with you!</motion.p>
     {confirmation ? <div className="rsvp-confirmation" role="status">
       <span className="confirmation-mark" aria-hidden="true">✓</span>
       <h3 ref={confirmedHeading} tabIndex={-1}>{confirmation.attending ? 'We can’t wait to celebrate with you' : 'Thank you for letting us know'}</h3>
