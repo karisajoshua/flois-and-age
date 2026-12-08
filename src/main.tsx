@@ -314,16 +314,20 @@ function App() {
       <article className="invitation" aria-labelledby="invitation-title">
         <div className="invitation-copy">
           <motion.p className="eyebrow" {...enterWords(0.12)}>We’re getting married</motion.p>
+          <div className="wedding-name-stage">
+            <motion.img className="wedding-name-ornament left" src="/assets/ornaments/wedding-frame-left.png" alt="" aria-hidden="true" initial={reduced ? false : {x:"-65%",opacity:0}} animate={{x:0,opacity:1}} transition={{duration:reduced ? 0 : 1.35,delay:reduced ? 0 : 0.15,ease:entranceEase}} />
+            <motion.img className="wedding-name-ornament right" src="/assets/ornaments/wedding-frame-right.png" alt="" aria-hidden="true" initial={reduced ? false : {x:"65%",opacity:0}} animate={{x:0,opacity:1}} transition={{duration:reduced ? 0 : 1.35,delay:reduced ? 0 : 0.15,ease:entranceEase}} />
           <h1 ref={heading} id="invitation-title" tabIndex={-1} aria-label={wedding.names}>
-            <motion.span aria-hidden="true" {...enterWords(0.3, 22)}>{wedding.names.split(' & ')[0]}</motion.span>
-            <motion.span className="invitation-ampersand" aria-hidden="true" {...enterWords(0.48, 10)}>&amp;</motion.span>
-            <motion.span aria-hidden="true" {...enterWords(0.66, 22)}>{wedding.names.split(' & ')[1]}</motion.span>
+            <motion.span aria-hidden="true" {...enterWords(0.85, 22)}>{wedding.names.split(' & ')[0]}</motion.span>
+            <motion.span className="invitation-ampersand" aria-hidden="true" {...enterWords(1.03, 10)}>&amp;</motion.span>
+            <motion.span aria-hidden="true" {...enterWords(1.21, 22)}>{wedding.names.split(' & ')[1]}</motion.span>
           </h1>
-          <motion.p className="invitation-welcome" {...enterWords(0.96)}>A lifetime of<br/>choosing each other</motion.p>
+          </div>
+          <motion.p className="invitation-welcome" {...enterWords(1.65)}>A lifetime of<br/>choosing each other</motion.p>
           <div className="invitation-date">
-            <motion.p className="date" {...enterWords(1.22)}>Saturday, 9 January</motion.p>
-            <motion.p className="year" {...enterWords(1.4)}>2027</motion.p>
-            <motion.p className="venue" {...enterWords(1.58)}>Nairobi, Kenya</motion.p>
+            <motion.p className="date" {...enterWords(1.85)}>Saturday, 9 January</motion.p>
+            <motion.p className="year" {...enterWords(2.03)}>2027</motion.p>
+            <motion.p className="venue" {...enterWords(2.21)}>Nairobi, Kenya</motion.p>
           </div>
         </div>
       </article>

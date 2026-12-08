@@ -595,3 +595,11 @@ html:has(.experience) { scrollbar-gutter: stable; }
 /* Calligraphic couple names; retain existing entrance animation. */
 #invitation-title { font-family: "Great Vibes", "Brush Script MT", cursive; font-weight:400; font-style:normal; letter-spacing:0; line-height:1.25; }
 #invitation-title > span { font-family:inherit; font-weight:400; letter-spacing:0; }
+
+/* Independent floral ornaments around live calligraphic text. */
+.wedding-name-stage { position:relative; isolation:isolate; width:100%; min-height:clamp(180px,34vw,300px); display:grid; place-items:center; overflow:hidden; padding:clamp(32px,6vw,60px) 15%; }
+.wedding-name-ornament { position:absolute; top:0; height:100%; width:43%; object-fit:contain; pointer-events:none; z-index:-1; }
+.wedding-name-ornament.left { left:0; object-position:left center; }
+.wedding-name-ornament.right { right:0; object-position:right center; }
+.wedding-name-stage #invitation-title { position:relative; margin:0; font-size:clamp(2.6rem,8vw,5.2rem); }
+@media (max-width:480px) { .wedding-name-stage { min-height:240px; padding:35px 18%; } .wedding-name-stage #invitation-title { flex-direction:column; font-size:clamp(2.8rem,12vw,4rem); } .wedding-name-ornament { width:45%; } }
