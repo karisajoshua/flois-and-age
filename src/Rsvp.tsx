@@ -111,7 +111,7 @@ export function Rsvp() {
         <img src="/assets/branding/monogram-fa.png" alt="" width="100" height="100"/>
         <h3 id="thanks-title">Thank you, {form.name}!</h3>
         <p>{confirmation?.attending ? "We are delighted to share this beautiful chapter of our lives with you. Thank you for confirming your attendance." : "Thank you for letting us know. We will miss you and appreciate your warm wishes."}</p>
-        <p>With love and gratitude,<br/><strong>Flois & Åge</strong></p>
+        <p>With love and gratitude,<br/><strong className="couple-names">Flois & Åge</strong></p>
         <button type="button" className="primary" onClick={()=>thankYou.current?.close()}>Close</button>
       </dialog>
       <p className="rsvp-privacy">Your details are shared only with the wedding organisers to plan the celebration. This browser remembers your response securely.</p>

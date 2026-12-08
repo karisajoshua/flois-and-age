@@ -19,7 +19,7 @@ function TypedNames({reduced}: {reduced: boolean}) {
   }, [reduced, letters.length]);
   return <span className="typed-names">
     <span className="sr-only">{wedding.names}</span>
-    <span className="typing-size" aria-hidden="true">{wedding.names}</span>
+    <span className="typing-size couple-names" aria-hidden="true">{wedding.names}</span>
     <span className="typing-visual" aria-hidden="true">{letters.slice(0, length).join('')}
       {!reduced && length < letters.length && <span className="typing-caret"/>}
     </span>

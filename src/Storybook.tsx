@@ -45,7 +45,7 @@ export function Storybook() {
         transition={{duration: reduced ? 0 : 0.8}} onAnimationComplete={finishTurn}>
         <img src={asset('storybook/book-cover.png')} alt="Ivory storybook with original gold filigree" width="854" height="1100" loading="lazy"/>
         <div className="cover-copy">
-          <p className="eyebrow">Flois &amp; Åge</p><h2>A new<br/>chapter</h2>
+          <p className="eyebrow couple-names">Flois &amp; Åge</p><h2>A new<br/>chapter</h2>
           <p>9 January 2027</p>
           <button className="quiet" disabled={turning} onClick={() => turn(0)}>Open our book</button>
         </div>
@@ -55,7 +55,7 @@ export function Storybook() {
           initial={reduced ? false : {opacity: 0}} animate={{opacity: 1}}
           transition={{duration: reduced ? 0 : 1.3}} onAnimationComplete={finishTurn}>
           <div className="album-page">
-            <p className="eyebrow">Flois &amp; Åge</p>
+            <p className="eyebrow couple-names">Flois &amp; Åge</p>
             <h2>{chapters[page].title}</h2>
             <p>{chapters[page].left}</p>
           </div>

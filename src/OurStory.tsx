@@ -51,7 +51,7 @@ export function OurStory() {
   }, [selected]);
   return <motion.section className="our-story" aria-labelledby="our-story-title" initial={reduced ? false : {opacity: 0, y: 20}} whileInView={{opacity: 1, y: 0}} viewport={{once: true, amount: .1}} transition={{duration: reduced ? 0 : 1.4}}>
     <div className="story-heading">
-      <motion.p className="eyebrow" {...enterOnView(reduced)}>Flois &amp; Åge</motion.p>
+      <motion.p className="eyebrow couple-names" {...enterOnView(reduced)}>Flois &amp; Åge</motion.p>
       <motion.h2 id="our-story-title" {...enterOnView(reduced, 0.1)}>{story?.title || wedding.storyTitle}</motion.h2>
       <motion.span className="story-rule" aria-hidden="true" initial={reduced ? false : {scaleX: 0}} whileInView={{scaleX: 1}}
         viewport={{once: true}} transition={{duration: reduced ? 0 : 1.1, delay: reduced ? 0 : 0.2, ease: entranceEase}}/>
@@ -78,7 +78,7 @@ export function OurStory() {
       </div>
       <div className="story-prose"><motion.span className="story-number" aria-hidden="true" {...enterOnView(reduced)}>01 / Forever begins</motion.span>
         {story?.body ? story.body.split(/\n\s*\n/).map((paragraph, i) => <motion.p {...enterOnView(reduced, 0.08)} key={i}>{paragraph}</motion.p>) : <><motion.h3 {...enterOnView(reduced, 0.1)}>A lifetime of<br/><em>choosing each other</em></motion.h3>{wedding.story.map(paragraph => <motion.p {...enterOnView(reduced, 0.08)} key={paragraph}>{paragraph}</motion.p>)}</>}
-        <motion.p className="story-signature" {...enterOnView(reduced, 0.12)}>Flois &amp; Åge</motion.p>
+        <motion.p className="story-signature couple-names" {...enterOnView(reduced, 0.12)}>Flois &amp; Åge</motion.p>
       </div>
     </div>
     {selected && <dialog className="photo-lightbox" ref={node => {if (node && !node.open) node.showModal();}} onCancel={() => setSelected(null)} onClick={e => {if (e.target === e.currentTarget) setSelected(null);}} aria-label="Wedding photograph"><button className="lightbox-close" autoFocus onClick={() => setSelected(null)}>Close photo</button><img src={selected.url} alt={selected.caption}/><p>{selected.caption}</p></dialog>}

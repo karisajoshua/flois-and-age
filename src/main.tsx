@@ -356,7 +356,7 @@ function App() {
         <motion.p className="section-intro" {...enterOnView(reduced, 0.08)}>We cannot wait to celebrate with you and create memories that we will cherish for a lifetime.</motion.p>
         <img src={asset('ornaments/gold-hearts.png')} alt="" loading="lazy" width="90" height="70"/>
         <motion.p className="eyebrow" {...enterOnView(reduced)}>With love</motion.p>
-        <motion.p className="signature" {...enterOnView(reduced, 0.12)}>{wedding.names}</motion.p>
+        <motion.p className="signature couple-names" {...enterOnView(reduced, 0.12)}>{wedding.names}</motion.p>
         <button className="quiet" onClick={replay}>Replay invitation</button>
       </motion.footer>
     </motion.section>}
