@@ -339,6 +339,12 @@ function App() {
       <motion.p className="scroll-cue" {...enterOnView(reduced)}>A new chapter awaits<span aria-hidden="true">⌄</span></motion.p>
       <OurStory/>
       <EventDetails/>
+      <section className="detail-sheet gifting-sheet" aria-labelledby="gifting-title">
+        <motion.h2 id="gifting-title" {...enterOnView(reduced)}>Gifting</motion.h2>
+        <motion.div className="gifting-copy" {...enterOnView(reduced, 0.12)}>
+          <p>Your presence at our wedding is the greatest gift we could ask for. We deeply appreciate the time, effort and distance many of you are travelling to celebrate with us. Should you wish to honour us with a gift, we would warmly appreciate a gift in an envelope.</p>
+        </motion.div>
+      </section>
       <Rsvp/>
       <motion.footer className="thank-you" {...enterOnView(reduced)}>
         <motion.h2 {...enterOnView(reduced)}>Get in Touch</motion.h2>
