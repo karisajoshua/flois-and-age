@@ -591,3 +591,7 @@ html:has(.experience) { scrollbar-gutter: stable; }
 .reveal .gifting-sheet { max-width:680px; border:0; background:transparent; text-align:center; box-shadow:none; }
 .reveal .gifting-copy { max-width:48ch; margin:24px auto 0; font-size:clamp(1.05rem,2.4vw,1.2rem); line-height:1.85; text-wrap:pretty; }
 .reveal .gifting-sheet::before { border:0; }
+
+/* Calligraphic couple names; retain existing entrance animation. */
+#invitation-title { font-family: "Great Vibes", "Brush Script MT", cursive; font-weight:400; font-style:normal; letter-spacing:0; line-height:1.25; }
+#invitation-title > span { font-family:inherit; font-weight:400; letter-spacing:0; }
