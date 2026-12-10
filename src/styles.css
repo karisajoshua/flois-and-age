@@ -706,3 +706,7 @@ strong.couple-names { font-size:1.7em; }
 .story-cinema-photo img { object-fit:contain; }
 .story-cinema-dots { margin:6px 0 0; }
 .story-photo-note { margin:0; padding:2px 0 6px; }
+
+/* Venue photograph, preserving the uploaded image proportions. */
+.reveal .venue-photo { width:min(100%,560px); margin:18px auto 16px; padding:5px; box-sizing:border-box; border:1px solid #c5b8a0; border-radius:12px; background:#fffaf3; }
+.reveal .venue-photo img { display:block; width:100%; height:auto; max-height:45svh; object-fit:contain; border-radius:7px; }

@@ -10,6 +10,7 @@ export function EventDetails() {
       initial={reduced ? false : {opacity: 0, y: 18}} whileInView={{opacity: 1, y: 0}}
       viewport={{once: true, amount: 0.1}} transition={{duration: reduced ? 0 : 1.1}}>
       <h2 id="venue-title">The Venue</h2>
+      <motion.figure className="venue-photo" {...enterOnView(reduced, 0.08)}><img src="/assets/venue/glee-hotel.jpg" alt="Glee Nairobi wedding venue" loading="lazy" decoding="async"/></motion.figure>
       <h3>Glee Nairobi</h3>
       <p className="section-intro">Nairobi, Kenya</p>
       <div className="guest-arrival"><p className="eyebrow">Guest Arrival</p><p className="arrival-time">{programme[0].time}</p></div>
