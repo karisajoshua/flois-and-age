@@ -12,6 +12,7 @@ export function OurStory() {
   const photos: StoryPhoto[] = [{"path":"IMG-20261125-WA0056.jpg","caption":"Flois & Åge · 1","url":"/assets/story/IMG-20261125-WA0056.jpg"},{"path":"IMG-20261125-WA0057.jpg","caption":"Flois & Åge · 2","url":"/assets/story/IMG-20261125-WA0057.jpg"},{"path":"IMG-20261125-WA0058.jpg","caption":"Flois & Åge · 3","url":"/assets/story/IMG-20261125-WA0058.jpg"},{"path":"IMG-20261125-WA0059.jpg","caption":"Flois & Åge · 4","url":"/assets/story/IMG-20261125-WA0059.jpg"}];
   const stage = useRef<HTMLDivElement>(null);
   const [index, setIndex] = useState(0);
+  const [ratios, setRatios] = useState<Record<number, number>>({});
   const [previousIndex, setPreviousIndex] = useState<number | null>(null);
   const [readyPhotos, setReadyPhotos] = useState<Set<number>>(() => new Set());
   const [failedPhotos, setFailedPhotos] = useState<Set<number>>(() => new Set());
@@ -58,9 +59,9 @@ export function OurStory() {
     </div>
     <div className="story-editorial">
       <div className="story-artwork">
-        <div ref={stage} className="story-cinema" data-story-complete={complete || !!reduced ? 'true' : 'false'}>
+        <div ref={stage} className="story-cinema" style={{aspectRatio: ratios[index] || 0.7, width: `min(100%, ${Math.round((ratios[index] || 0.7) * 520)}px, ${(ratios[index] || 0.7) * 62}svh)`}} data-story-complete={complete || !!reduced ? 'true' : 'false'}>
           <div hidden aria-hidden="true">{photos.map((photo, i) => <img key={photo.path} src={photo.url} alt="" decoding="async"
-              onLoad={event => {const img = event.currentTarget; void img.decode().catch(() => {}).then(() => setReadyPhotos(ready => new Set(ready).add(i)));}}
+              onLoad={event => {const img = event.currentTarget; if (img.naturalHeight) setRatios(old => ({...old, [i]: img.naturalWidth / img.naturalHeight})); void img.decode().catch(() => {}).then(() => setReadyPhotos(ready => new Set(ready).add(i)));}}
               onError={() => setFailedPhotos(failed => new Set(failed).add(i))}/>)}</div>
           <div className="story-cinema-photo" aria-hidden="true" style={{pointerEvents:'none'}}>
             <img src={photos[previousIndex ?? index].url} alt="" decoding="async"/>
