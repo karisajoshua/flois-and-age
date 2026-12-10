@@ -20,7 +20,7 @@ export const dressCode = {
 };
 
 export const guestGuidance = [
-  {title: 'Guest Attendance', text: 'Due to limited space, we are only able to accommodate guests who have been personally invited by the couple. Unfortunately, we are unable to accommodate additional guests or unconfirmed plus-ones.'},
+  {title: 'Guest Attendance', text: 'Due to limited space, we are unfortunately only able to accommodate guests who are personally invited by the couple.'},
   {title: 'Children', text: 'While we adore your little ones, we are only able to accommodate children from our immediate family. We sincerely appreciate your understanding.'},
   {title: 'RSVP Deadline', text: 'Kindly confirm your attendance by 21 December 2026 to allow us to finalise our seating arrangements and catering requirements.'},
 ];
