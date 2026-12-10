@@ -10,7 +10,7 @@ export function validateRsvp(value) {
   if ((value.partnerName != null && typeof value.partnerName !== 'string') || (partnerName && !validName(partnerName))) return {ok: false, error: 'Please enter your partner’s full name (2–100 characters).'};
   if (partnerName && name.toLowerCase() === partnerName.toLowerCase()) return {ok:false,error:'Please enter two different guest names.'};
   const email = typeof value.email === 'string' ? value.email.trim().toLowerCase() : '';
-  if (email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return {ok: false, error: 'Please enter a valid email address.'};
+  if (email.length > 254 || email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return {ok: false, error: 'Please enter a valid email address.'};
   if (typeof value.attending !== 'boolean') return {ok: false, error: 'Please choose whether you can attend.'};
   const dietary = typeof value.dietary === 'string' ? value.dietary.trim() : '';
   const song = typeof value.song === 'string' ? value.song.trim() : '';

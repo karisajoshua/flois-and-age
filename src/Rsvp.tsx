@@ -89,9 +89,9 @@ export function Rsvp() {
         <input id="guest-name" autoComplete="name" placeholder="Enter your full name" required minLength={2} maxLength={100} value={form.name} onChange={e => update('name', e.target.value)}/>
         <label className="couple-choice"><input type="checkbox" checked={couple} onChange={e => setCouple(e.target.checked)}/>We are responding as a couple</label>
         {couple && <div className="partner-field"><label htmlFor="partner-name">Your partner’s full name</label><input id="partner-name" autoComplete="off" required minLength={2} maxLength={100} value={form.partnerName} onChange={e => update('partnerName', e.target.value)}/></div>}
-        <label htmlFor="guest-email">Email address</label>
-        <input id="guest-email" type="email" autoComplete="email" inputMode="email" required maxLength={254} value={form.email} onChange={e => update('email', e.target.value)} aria-describedby="email-help"/>
-        <p id="email-help" className="field-help">One email per response. Return on this browser to make changes.</p>
+        <label htmlFor="guest-email">Email address <span>(optional)</span></label>
+        <input id="guest-email" type="email" autoComplete="email" inputMode="email" maxLength={254} value={form.email} onChange={e => update('email', e.target.value)} aria-describedby="email-help"/>
+        <p id="email-help" className="field-help">Return on this browser to make changes.</p>
         <fieldset><legend>Will you be joining us?</legend>
           <label className="attendance-choice"><input type="radio" name="attendance" required value="yes" checked={attendance === 'yes'} onChange={e => setAttendance(e.target.value)}/>Delighted to attend</label>
           <label className="attendance-choice"><input type="radio" name="attendance" required value="no" checked={attendance === 'no'} onChange={e => setAttendance(e.target.value)}/>Celebrating from afar</label>
