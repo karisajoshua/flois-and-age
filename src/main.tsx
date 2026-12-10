@@ -317,12 +317,12 @@ function App() {
         <div className="invitation-copy">
           <motion.p className="eyebrow" {...enterWords(0.12)}>We’re getting married</motion.p>
           <div className="wedding-name-stage">
-            <motion.img className="wedding-name-ornament drape-left" src="/assets/ornaments/wedding-drape-portrait.png" alt="" aria-hidden="true" initial={reduced ? false : {x:"-25%",opacity:1}} animate={{x:0,opacity:1}} transition={{duration:reduced ? 0 : 1.35,delay:reduced ? 0 : 0.15,ease:entranceEase}} />
-            <motion.img className="wedding-name-ornament drape-right" src="/assets/ornaments/wedding-drape-portrait.png" alt="" aria-hidden="true" initial={reduced ? false : {x:"25%",opacity:1}} animate={{x:0,opacity:1}} transition={{duration:reduced ? 0 : 1.35,delay:reduced ? 0 : 0.15,ease:entranceEase}} />
+            <motion.img className="wedding-name-ornament drape-left" src="/assets/ornaments/wedding-drape-portrait.png" alt="" aria-hidden="true" initial={reduced ? false : {x:"-18%",opacity:0}} animate={{x:0,opacity:1}} transition={{duration:reduced ? 0 : 2.1,delay:reduced ? 0 : 0.08,ease:[0.22,1,0.36,1]}} />
+            <motion.img className="wedding-name-ornament drape-right" src="/assets/ornaments/wedding-drape-portrait.png" alt="" aria-hidden="true" initial={reduced ? false : {x:"18%",opacity:0}} animate={{x:0,opacity:1}} transition={{duration:reduced ? 0 : 2.1,delay:reduced ? 0 : 0.08,ease:[0.22,1,0.36,1]}} />
           <h1 ref={heading} id="invitation-title" tabIndex={-1} aria-label={wedding.names}>
-            <motion.span aria-hidden="true" initial={reduced ? false : {opacity:0,x:-32}} animate={{opacity:1,x:0}} transition={{duration:reduced ? 0 : 1.05,delay:reduced ? 0 : 0.85,ease:entranceEase}}>{wedding.names.split(' & ')[0]}</motion.span>
-            <motion.span className="invitation-ampersand" aria-hidden="true" {...enterWords(1.03, 10)}>&amp;</motion.span>
-            <motion.span aria-hidden="true" initial={reduced ? false : {opacity:0,x:32}} animate={{opacity:1,x:0}} transition={{duration:reduced ? 0 : 1.05,delay:reduced ? 0 : 1.21,ease:entranceEase}}>{wedding.names.split(' & ')[1]}</motion.span>
+            <motion.span aria-hidden="true" initial={reduced ? false : {opacity:0,x:-32}} animate={{opacity:1,x:0}} transition={{duration:reduced ? 0 : 1.05,delay:reduced ? 0 : 1.25,ease:entranceEase}}>{wedding.names.split(' & ')[0]}</motion.span>
+            <motion.span className="invitation-ampersand" aria-hidden="true" {...enterWords(1.43, 10)}>&amp;</motion.span>
+            <motion.span aria-hidden="true" initial={reduced ? false : {opacity:0,x:32}} animate={{opacity:1,x:0}} transition={{duration:reduced ? 0 : 1.05,delay:reduced ? 0 : 1.61,ease:entranceEase}}>{wedding.names.split(' & ')[1]}</motion.span>
           </h1>
           </div>
           <motion.p className="invitation-welcome" {...enterWords(1.65)}>A lifetime of choosing each other</motion.p>
