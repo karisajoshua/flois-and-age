@@ -717,3 +717,7 @@ strong.couple-names { font-size:1.7em; }
 .reveal .celebration-slot p { margin:4px 0; font-size:1.15rem; }
 .reveal .celebration-slot + .celebration-slot { border-top:1px solid #c5b8a0; padding-top:14px; max-width:320px; }
 .reveal .celebration-note { max-width:44ch; margin:18px auto 0; font-style:italic; line-height:1.5; }
+
+/* Great Vibes has a compact accented capital; emphasize the groom’s initial without changing spelling. */
+#invitation-title > span:last-child::first-letter { font-size:1.24em; text-transform:uppercase; }
+#invitation-title > span:last-child { text-transform:none; }
