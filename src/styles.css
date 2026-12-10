@@ -732,3 +732,12 @@ strong.couple-names { font-size:1.7em; }
 #invitation-title > span:last-child::first-letter { font-size:inherit; }
 .wedding-name-stage #invitation-title { font-size:clamp(4.2rem,13vw,8rem); }
 @media(max-width:600px) { .wedding-name-stage #invitation-title { font-size:clamp(3.6rem,16vw,5.5rem); } }
+
+/* Compact spacing around dress code and adjacent sections. */
+.reveal .event-details { gap:clamp(12px,3vw,24px); }
+.reveal .event-details > .detail-sheet { margin-block:clamp(10px,2.5vw,20px); padding-block:clamp(18px,4vw,32px); }
+.reveal .dress-sheet .eyebrow { margin-block:0 8px; }
+.reveal .dress-sheet h2 { margin-block:8px; }
+.reveal .dress-sheet .section-intro { margin-block:8px 12px; }
+.reveal .dress-sheet .dress-options { margin-block:12px 0; }
+.reveal .dress-sheet .dress-options > article { padding-block:12px; }
