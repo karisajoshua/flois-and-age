@@ -1,5 +1,5 @@
 import {motion, useReducedMotion} from 'motion/react';
-import {dressCode, guestGuidance, programme} from './eventDetails';
+import {dressCode, guestGuidance} from './eventDetails';
 import {asset, wedding} from './wedding';
 import {enterOnView} from './entrance';
 
@@ -13,8 +13,13 @@ export function EventDetails() {
       <motion.figure className="venue-photo" {...enterOnView(reduced, 0.08)}><img src="/assets/venue/glee-hotel.jpg" alt="Glee Nairobi wedding venue" loading="lazy" decoding="async"/></motion.figure>
       <h3>Glee Nairobi</h3>
       <p className="section-intro">Nairobi, Kenya</p>
-      <div className="guest-arrival"><p className="eyebrow">Guest Arrival</p><p className="arrival-time">{programme[0].time}</p></div>
       <a className="primary" href={wedding.directions} target="_blank" rel="noreferrer">View Location on Google Maps</a>
+    </motion.section>
+    <motion.section className="detail-sheet celebration-sheet" aria-labelledby="celebration-title" {...enterOnView(reduced)}>
+      <h2 id="celebration-title">The Celebration</h2>
+      <motion.div className="celebration-slot" {...enterOnView(reduced, 0.08)}><time dateTime="11:00">11:00 AM</time><p>Guests Arrival and Welcome Drinks</p></motion.div>
+      <motion.div className="celebration-slot" {...enterOnView(reduced, 0.16)}><time dateTime="12:00">12:00 PM</time><p>Ceremony Begins</p></motion.div>
+      <motion.p className="celebration-note" {...enterOnView(reduced, 0.24)}>We kindly request that you arrive at least 30 minutes before the ceremony to ensure a smooth and timely celebration.</motion.p>
     </motion.section>
     <motion.section className="detail-sheet dress-sheet" aria-labelledby="dress-title"
       initial={reduced ? false : {opacity: 0, y: 18}} whileInView={{opacity: 1, y: 0}}

@@ -710,3 +710,10 @@ strong.couple-names { font-size:1.7em; }
 /* Venue photograph, preserving the uploaded image proportions. */
 .reveal .venue-photo { width:min(100%,560px); margin:18px auto 16px; padding:5px; box-sizing:border-box; border:1px solid #c5b8a0; border-radius:12px; background:#fffaf3; }
 .reveal .venue-photo img { display:block; width:100%; height:auto; max-height:45svh; object-fit:contain; border-radius:7px; }
+
+.reveal .celebration-sheet { max-width:620px; background:transparent; border:0; box-shadow:none; text-align:center; }
+.reveal .celebration-slot { margin:16px auto; }
+.reveal .celebration-slot time { display:block; font-size:clamp(1.6rem,5vw,2.2rem); font-weight:600; }
+.reveal .celebration-slot p { margin:4px 0; font-size:1.15rem; }
+.reveal .celebration-slot + .celebration-slot { border-top:1px solid #c5b8a0; padding-top:14px; max-width:320px; }
+.reveal .celebration-note { max-width:44ch; margin:18px auto 0; font-style:italic; line-height:1.5; }
