@@ -636,3 +636,10 @@ strong.couple-names { font-size:1.7em; }
 #invitation-title > span:last-child { grid-column:2 / 4; grid-row:3; justify-self:end; }
 .wedding-name-stage { min-height:clamp(280px,48vw,430px); padding-inline:8%; }
 @media(max-width:480px) { .wedding-name-stage #invitation-title { font-size:clamp(4.2rem,19vw,5.8rem); } .wedding-name-stage { min-height:290px; } }
+
+/* Extend the silk drapes down the diagonal name composition without stretching the artwork. */
+.wedding-name-stage { min-height:clamp(340px,56vw,500px); }
+.wedding-name-stage .wedding-name-ornament { width:auto; height:100%; max-width:none; object-fit:contain; }
+.wedding-name-stage .drape-left { left:0; object-position:left top; }
+.wedding-name-stage .drape-right { right:0; object-position:left top; }
+@media(max-width:480px) { .wedding-name-stage { min-height:340px; } .wedding-name-stage .wedding-name-ornament { height:100%; width:auto; max-width:none; } }
