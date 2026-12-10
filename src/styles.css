@@ -673,3 +673,11 @@ strong.couple-names { font-size:1.7em; }
 .experience h3 { font-size:clamp(1.9rem,5vw,2.8rem); line-height:1.1; }
 .experience .dress-options h3 { font-size:clamp(1.8rem,6vw,2.5rem); }
 .experience .invitation-copy > .eyebrow { font-size:clamp(2.3rem,7vw,3.5rem); line-height:1.1; }
+
+/* Keep portrait curtain swags separate and names inside the open fabric area. */
+.wedding-name-stage { width:calc(100% + 32px); margin-inline:-16px; box-sizing:border-box; padding:clamp(80px,13vw,120px) 20% 24px; min-height:clamp(340px,50svh,540px); }
+.wedding-name-stage .wedding-name-ornament { width:50%; height:100%; object-fit:fill; max-width:50%; top:0; }
+.wedding-name-stage .drape-left { left:0; }
+.wedding-name-stage .drape-right { right:0; }
+.wedding-name-stage #invitation-title { width:100%; font-size:clamp(4rem,12vw,7.5rem); line-height:.95; }
+@media(max-width:600px) { .wedding-name-stage { width:calc(100% + 32px); margin-inline:-16px; min-height:50svh; padding:clamp(72px,12svh,105px) 19% 22px; } .wedding-name-stage .wedding-name-ornament { width:50%; height:50svh; max-width:50%; } .wedding-name-stage #invitation-title { font-size:clamp(3.7rem,16vw,5.5rem); } }
