@@ -762,3 +762,10 @@ strong.couple-names { font-size:1.7em; }
 .story-cinema-photo img { user-select:none; -webkit-user-drag:none; }
 .story-swipe-hint { display:none; text-align:center; font-size:.9rem; margin:2px 0 8px; }
 @media(pointer:coarse) { .story-swipe-hint { display:block; } }
+
+/* A clear, understated opening affordance on the sealed envelope. */
+.envelope-presentation { position:relative; }
+.envelope-open-prompt { position:absolute; z-index:20; left:50%; bottom:clamp(24px,12svh,110px); transform:translateX(-50%); max-width:calc(100% - 32px); width:max-content; min-height:44px; padding:10px 22px; border:1px solid rgba(92,73,61,.24); border-radius:40px; background:rgba(255,250,241,.94); color:#59473d; font:600 clamp(1rem,4.5vw,1.25rem)/1.3 "Cormorant Garamond",Georgia,serif; cursor:pointer; box-shadow:0 3px 18px rgba(65,48,35,.12); animation:envelope-prompt-breathe 2.8s ease-in-out infinite; }
+@keyframes envelope-prompt-breathe { 0%,100% { transform:translateX(-50%) scale(1); } 50% { transform:translateX(-50%) scale(1.035); } }
+.envelope-open-prompt:focus-visible { outline:2px solid #59473d; outline-offset:4px; }
+@media(prefers-reduced-motion:reduce) { .envelope-open-prompt { animation:none; } }

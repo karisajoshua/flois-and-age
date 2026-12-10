@@ -61,6 +61,7 @@ export function Envelope({reduced, onOpening, onComplete}: Props) {
         </div>
       </div>
     </div>
+    {!opening && <button type="button" className="envelope-open-prompt" onClick={open}>Tap to open your invitation</button>}
     <p className="sr-only" role="status" aria-live="polite">{status}</p>
   </div>;
 }
