@@ -609,3 +609,10 @@ html:has(.experience) { scrollbar-gutter: stable; }
 .couple-names.eyebrow { font-size:clamp(1.8rem,5vw,2.6rem); }
 .couple-names.story-signature, .couple-names.signature { font-size:clamp(2.4rem,7vw,4rem); }
 strong.couple-names { font-size:1.7em; }
+
+/* Mirrored silk swags, with the names in the open centre. */
+.wedding-name-stage { min-height:clamp(220px,38vw,320px); padding:clamp(65px,10vw,100px) 12% 24px; }
+.wedding-name-stage .wedding-name-ornament { width:64%; height:auto; top:0; object-fit:contain; filter:saturate(.65); }
+.wedding-name-stage .drape-left { left:0; }
+.wedding-name-stage .drape-right { right:0; scale:-1 1; }
+@media(max-width:480px) { .wedding-name-stage { min-height:250px; padding:65px 12% 24px; } .wedding-name-stage .wedding-name-ornament { width:72%; } }
