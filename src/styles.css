@@ -620,3 +620,11 @@ strong.couple-names { font-size:1.7em; }
 /* Tangerine bold keeps the couple names legible on small screens. */
 .couple-names, #invitation-title, #invitation-title > span { font-weight:700; text-transform:none; }
 .typed-names.couple-names { font-family:"Tangerine","Brush Script MT",cursive; font-weight:700; text-transform:none; }
+
+/* Large, horizontal Tangerine names on every viewport. */
+.wedding-name-stage { padding-inline:4%; }
+.wedding-name-stage #invitation-title { display:flex; flex-direction:row; flex-wrap:nowrap; align-items:baseline; justify-content:center; gap:.12em; white-space:nowrap; font-size:clamp(4.3rem,13vw,8.5rem); font-weight:700; line-height:1.15; }
+#invitation-title > span { font-weight:700; -webkit-text-stroke:.25px currentColor; }
+#invitation-title > .invitation-ampersand { font-size:.53em; font-style:normal; }
+@media(max-width:480px) { .wedding-name-stage #invitation-title { flex-direction:row; font-size:clamp(3.4rem,17vw,5.2rem); gap:.1em; } }
+.couple-names.story-signature,.couple-names.signature { font-size:clamp(3rem,9vw,5rem); }
