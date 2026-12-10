@@ -18,6 +18,13 @@ export function OurStory() {
   const [failedPhotos, setFailedPhotos] = useState<Set<number>>(() => new Set());
   const [active, setActive] = useState(false);
   const [complete, setComplete] = useState(false);
+  const gesture = useRef<{x:number;y:number}|null>(null);
+  const suppressClick = useRef(false);
+  function choosePhoto(next: number) {
+    if (next < 0 || next >= photos.length || !readyPhotos.has(next)) return;
+    setComplete(true);
+    if (next !== index) { setPreviousIndex(index); setIndex(next); }
+  }
   useEffect(() => {
     const node = stage.current;
     if (!node || reduced) return;
@@ -59,7 +66,11 @@ export function OurStory() {
     </div>
     <div className="story-editorial">
       <div className="story-artwork">
-        <div ref={stage} className="story-cinema" style={{aspectRatio: ratios[index] || 0.7, width: `min(100%, ${Math.round((ratios[index] || 0.7) * 520)}px, ${(ratios[index] || 0.7) * 62}svh)`}} data-story-complete={complete || !!reduced ? 'true' : 'false'}>
+        <div ref={stage} className="story-cinema" style={{aspectRatio: ratios[index] || 0.7, width: `min(100%, ${Math.round((ratios[index] || 0.7) * 520)}px, ${(ratios[index] || 0.7) * 62}svh)`}} data-story-complete={complete || !!reduced ? 'true' : 'false'}
+          onTouchStart={e => { const p=e.touches[0]; gesture.current=e.touches.length===1 ? {x:p.clientX,y:p.clientY} : null; suppressClick.current=false; }}
+          onTouchCancel={() => {gesture.current=null;}}
+          onTouchEnd={e => { const start=gesture.current; gesture.current=null; if (!start) return; const p=e.changedTouches[0]; const dx=p.clientX-start.x, dy=p.clientY-start.y; if (Math.abs(dx)<40 || Math.abs(dx)<Math.abs(dy)*1.4) return; suppressClick.current=true; setComplete(true); choosePhoto(index+(dx<0?1:-1)); }}
+          onKeyDown={e => { if(e.key==='ArrowLeft' || e.key==='ArrowRight') { e.preventDefault(); choosePhoto(index+(e.key==='ArrowRight'?1:-1)); } }}>
           <div hidden aria-hidden="true">{photos.map((photo, i) => <img key={photo.path} src={photo.url} alt="" decoding="async"
               onLoad={event => {const img = event.currentTarget; if (img.naturalHeight) setRatios(old => ({...old, [i]: img.naturalWidth / img.naturalHeight})); void img.decode().catch(() => {}).then(() => setReadyPhotos(ready => new Set(ready).add(i)));}}
               onError={() => setFailedPhotos(failed => new Set(failed).add(i))}/>)}</div>
@@ -67,15 +78,16 @@ export function OurStory() {
             <img src={photos[previousIndex ?? index].url} alt="" decoding="async"/>
           </div>
           <motion.button key={photos[index].path} type="button" className="story-cinema-photo"
-            onClick={() => setSelected(photos[index])} aria-label={photos[index].caption} style={{zIndex:1}}
+            onClick={e => { if(suppressClick.current && e.detail!==0) {suppressClick.current=false;return;} setSelected(photos[index]); }} aria-label={photos[index].caption} style={{zIndex:1}}
             initial={reduced ? false : {opacity:0, scale:1.015}} animate={{opacity:1, scale:1}}
             transition={{duration: reduced ? 0 : 0.85, ease:'easeOut'}}>
             <img src={photos[index].url} alt={photos[index].caption} decoding="async"/>
           </motion.button>
           <div className="story-frame-ornaments" aria-hidden="true"><img className="story-frame-top" src="/assets/florals/champagne-top-left.png" alt=""/><img className="story-frame-bottom" src="/assets/florals/champagne-bottom-right.png" alt=""/></div>
         </div>
-        <div className="story-cinema-dots" aria-label="Choose a photograph">{photos.map((photo,i) => <button key={photo.path} type="button" aria-label={'Photo '+(i+1)} aria-pressed={index===i} disabled={!readyPhotos.has(i)} onClick={()=>{if (i !== index) {setPreviousIndex(index);setIndex(i);}setComplete(false);setActive(true);}}/>)}</div>
-        <p className="story-photo-note">{String(index+1).padStart(2,'0')} / {String(photos.length).padStart(2,'0')}</p>
+        <div className="story-cinema-dots" aria-label="Choose a photograph">{photos.map((photo,i) => <button key={photo.path} type="button" aria-label={'Photo '+(i+1)} aria-pressed={index===i} disabled={!readyPhotos.has(i)} onClick={()=>choosePhoto(i)}/>)}</div>
+        <p className="story-photo-note" aria-live="polite">{String(index+1).padStart(2,'0')} / {String(photos.length).padStart(2,'0')}</p>
+        <p className="story-swipe-hint">Swipe to explore our photos</p>
       </div>
       <div className="story-prose"><motion.span className="story-number" aria-hidden="true" {...enterOnView(reduced)}>01 / Forever begins</motion.span>
         {story?.body ? story.body.split(/\n\s*\n/).map((paragraph, i) => <motion.p {...enterOnView(reduced, 0.08)} key={i}>{paragraph}</motion.p>) : <><motion.h3 {...enterOnView(reduced, 0.1)}>A lifetime of<br/><em>choosing each other</em></motion.h3>{wedding.story.map(paragraph => <motion.p {...enterOnView(reduced, 0.08)} key={paragraph}>{paragraph}</motion.p>)}</>}

@@ -756,3 +756,9 @@ strong.couple-names { font-size:1.7em; }
 .wedding-name-stage #invitation-title { position:relative; z-index:2; }
 .wedding-name-stage .drape-left { left:0; right:auto; }
 .wedding-name-stage .drape-right { right:0; left:auto; scale:-1 1; }
+
+/* Horizontal photo gestures leave vertical page scrolling native. */
+.story-cinema, .story-cinema-photo { touch-action:pan-y pinch-zoom; }
+.story-cinema-photo img { user-select:none; -webkit-user-drag:none; }
+.story-swipe-hint { display:none; text-align:center; font-size:.9rem; margin:2px 0 8px; }
+@media(pointer:coarse) { .story-swipe-hint { display:block; } }
