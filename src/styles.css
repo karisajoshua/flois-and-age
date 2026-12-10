@@ -593,7 +593,7 @@ html:has(.experience) { scrollbar-gutter: stable; }
 .reveal .gifting-sheet::before { border:0; }
 
 /* Calligraphic couple names; retain existing entrance animation. */
-#invitation-title { font-family: "Pinyon Script", "Brush Script MT", cursive; font-weight:400; font-style:normal; letter-spacing:0; line-height:1.25; }
+#invitation-title { font-family: "Tangerine", "Brush Script MT", cursive; font-weight:400; font-style:normal; letter-spacing:0; line-height:1.25; }
 #invitation-title > span { font-family:inherit; font-weight:400; letter-spacing:0; }
 
 /* Independent floral ornaments around live calligraphic text. */
@@ -605,7 +605,7 @@ html:has(.experience) { scrollbar-gutter: stable; }
 @media (max-width:480px) { .wedding-name-stage { min-height:240px; padding:35px 18%; } .wedding-name-stage #invitation-title { flex-direction:column; font-size:clamp(2.8rem,12vw,4rem); } .wedding-name-ornament { width:45%; } }
 
 /* Consistent couple-name typography, independent of surrounding labels. */
-.couple-names, #invitation-title { font-family:"Pinyon Script","Brush Script MT",cursive; text-transform:none; font-variant:normal; font-weight:400; font-style:normal; letter-spacing:0; line-height:1.35; }
+.couple-names, #invitation-title { font-family:"Tangerine","Brush Script MT",cursive; text-transform:none; font-variant:normal; font-weight:400; font-style:normal; letter-spacing:0; line-height:1.35; }
 .couple-names.eyebrow { font-size:clamp(1.8rem,5vw,2.6rem); }
 .couple-names.story-signature, .couple-names.signature { font-size:clamp(2.4rem,7vw,4rem); }
 strong.couple-names { font-size:1.7em; }
@@ -616,3 +616,7 @@ strong.couple-names { font-size:1.7em; }
 .wedding-name-stage .drape-left { left:0; }
 .wedding-name-stage .drape-right { right:0; scale:-1 1; }
 @media(max-width:480px) { .wedding-name-stage { min-height:250px; padding:65px 12% 24px; } .wedding-name-stage .wedding-name-ornament { width:72%; } }
+
+/* Tangerine bold keeps the couple names legible on small screens. */
+.couple-names, #invitation-title, #invitation-title > span { font-weight:700; text-transform:none; }
+.typed-names.couple-names { font-family:"Tangerine","Brush Script MT",cursive; font-weight:700; text-transform:none; }

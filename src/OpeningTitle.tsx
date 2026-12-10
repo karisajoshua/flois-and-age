@@ -17,7 +17,7 @@ function TypedNames({reduced}: {reduced: boolean}) {
     }, 1350);
     return () => { window.clearTimeout(start); window.clearInterval(ticker); };
   }, [reduced, letters.length]);
-  return <span className="typed-names">
+  return <span className="typed-names couple-names">
     <span className="sr-only">{wedding.names}</span>
     <span className="typing-size couple-names" aria-hidden="true">{wedding.names}</span>
     <span className="typing-visual" aria-hidden="true">{letters.slice(0, length).join('')}
