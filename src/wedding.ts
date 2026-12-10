@@ -13,7 +13,7 @@ export const wedding = {
     'From a chance meeting in 2017 to building a beautiful family together, our journey has been filled with love, laughter, adventures and countless memories.',
     'Through different seasons of life, we have continued to choose each other. Now, we look forward to celebrating our journey surrounded by the people who mean the most to us.',
   ],
-  music: import.meta.env?.VITE_WEDDING_MUSIC_URL || '/assets/audio/Memories-of-Spring(chosic.com).mp3',
+  music: '/assets/audio/wedding-soundtrack.m4a',
   directions: 'https://www.google.com/maps/dir/?api=1&destination=Glee+Hotel+Nairobi',
 };
 
