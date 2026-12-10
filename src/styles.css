@@ -750,3 +750,9 @@ strong.couple-names { font-size:1.7em; }
 .reveal .wedding-contacts { margin:0 auto 10px; text-align:center; line-height:1.6; }
 .reveal .wedding-contacts p { margin:3px 0; }
 .reveal .wedding-contacts a { color:inherit; text-decoration:underline; text-underline-offset:3px; }
+
+/* Keep both portrait drapes above the stage background and below the names. */
+.wedding-name-stage .wedding-name-ornament { z-index:1; visibility:visible; display:block; position:absolute; top:0; bottom:0; height:100%; width:50%; max-width:50%; object-fit:fill; pointer-events:none; }
+.wedding-name-stage #invitation-title { position:relative; z-index:2; }
+.wedding-name-stage .drape-left { left:0; right:auto; }
+.wedding-name-stage .drape-right { right:0; left:auto; scale:-1 1; }
