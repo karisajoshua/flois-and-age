@@ -6,22 +6,13 @@ import {enterOnView} from './entrance';
 export function EventDetails() {
   const reduced = useReducedMotion();
   return <div className="event-details">
-    <motion.section className="detail-sheet programme-sheet" aria-labelledby="programme-title"
-      initial={reduced ? false : {opacity: 0, y: 18}} whileInView={{opacity: 1, y: 0}}
-      viewport={{once: true, amount: 0.1}} transition={{duration: reduced ? 0 : 1.1}}>
-      <p className="eyebrow">Our celebration</p>
-      <h2 id="programme-title">The Wedding Programme</h2>
-      <ol className="programme-list">{programme.map(item => <motion.li key={item.title} initial={reduced ? false : {opacity: 0, y: 24}} whileInView={{opacity: 1, y: 0}} viewport={{once: true, amount: 0.45}} transition={{duration: reduced ? 0 : 0.85, ease: 'easeOut'}}>
-        <span className="programme-marker" aria-hidden="true"/>
-        <div><p className="programme-time">{item.time}</p><h3>{item.title}</h3></div>
-      </motion.li>)}</ol>
-    </motion.section>
     <motion.section className="detail-sheet programme-sheet" aria-labelledby="venue-title"
       initial={reduced ? false : {opacity: 0, y: 18}} whileInView={{opacity: 1, y: 0}}
       viewport={{once: true, amount: 0.1}} transition={{duration: reduced ? 0 : 1.1}}>
       <h2 id="venue-title">The Venue</h2>
       <h3>Glee Nairobi</h3>
       <p className="section-intro">Nairobi, Kenya</p>
+      <div className="guest-arrival"><p className="eyebrow">Guest Arrival</p><p className="arrival-time">{programme[0].time}</p></div>
       <a className="primary" href={wedding.directions} target="_blank" rel="noreferrer">View Location on Google Maps</a>
     </motion.section>
     <motion.section className="detail-sheet dress-sheet" aria-labelledby="dress-title"
