@@ -681,3 +681,6 @@ strong.couple-names { font-size:1.7em; }
 .wedding-name-stage .drape-right { right:0; }
 .wedding-name-stage #invitation-title { width:100%; font-size:clamp(4rem,12vw,7.5rem); line-height:.95; }
 @media(max-width:600px) { .wedding-name-stage { width:calc(100% + 32px); margin-inline:-16px; min-height:50svh; padding:clamp(72px,12svh,105px) 19% 22px; } .wedding-name-stage .wedding-name-ornament { width:50%; height:50svh; max-width:50%; } .wedding-name-stage #invitation-title { font-size:clamp(3.7rem,16vw,5.5rem); } }
+
+/* Keep the invitation motto on one line, including narrow phones. */
+.reveal .invitation-welcome { white-space:nowrap; width:100%; max-width:none; font-size:clamp(.85rem,3.7vw,1.45rem); letter-spacing:0; line-height:1.5; }

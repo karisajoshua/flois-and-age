@@ -323,7 +323,7 @@ function App() {
             <motion.span aria-hidden="true" initial={reduced ? false : {opacity:0,x:32}} animate={{opacity:1,x:0}} transition={{duration:reduced ? 0 : 1.05,delay:reduced ? 0 : 1.21,ease:entranceEase}}>{wedding.names.split(' & ')[1]}</motion.span>
           </h1>
           </div>
-          <motion.p className="invitation-welcome" {...enterWords(1.65)}>A lifetime of<br/>choosing each other</motion.p>
+          <motion.p className="invitation-welcome" {...enterWords(1.65)}>A lifetime of choosing each other</motion.p>
           <div className="invitation-date">
             <motion.p className="date" {...enterWords(1.85)}>Saturday, 9 January</motion.p>
             <motion.p className="year" {...enterWords(2.03)}>2027</motion.p>
