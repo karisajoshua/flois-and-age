@@ -353,6 +353,7 @@ function App() {
       <motion.footer className="thank-you" {...enterOnView(reduced)}>
         <motion.h2 {...enterOnView(reduced)}>Get in Touch</motion.h2>
         <motion.p className="section-intro" {...enterOnView(reduced, 0.08)}>Should you have any questions regarding our wedding celebration, please feel free to contact us.</motion.p>
+        <motion.div className="wedding-contacts" {...enterOnView(reduced, 0.12)}><p>Flois: <a href="tel:+254723767637">+254723767637</a></p><p>Ciku: <a href="tel:+254711204548">+254711204548</a></p></motion.div>
         <motion.p className="section-intro" {...enterOnView(reduced, 0.08)}>We cannot wait to celebrate with you and create memories that we will cherish for a lifetime.</motion.p>
         <img src={asset('ornaments/gold-hearts.png')} alt="" loading="lazy" width="90" height="70"/>
         <motion.p className="eyebrow" {...enterOnView(reduced)}>With love</motion.p>

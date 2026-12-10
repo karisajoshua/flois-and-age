@@ -741,3 +741,12 @@ strong.couple-names { font-size:1.7em; }
 .reveal .dress-sheet .section-intro { margin-block:8px 12px; }
 .reveal .dress-sheet .dress-options { margin-block:12px 0; }
 .reveal .dress-sheet .dress-options > article { padding-block:12px; }
+
+/* Compact transition from RSVP to contact details. */
+.reveal .rsvp-stage { margin-bottom:0; padding-bottom:0; }
+.reveal .thank-you { margin-top:0; padding-top:16px; gap:8px; }
+.reveal .thank-you h2 { margin:0 0 6px; }
+.reveal .thank-you .section-intro { margin:4px auto 8px; line-height:1.55; }
+.reveal .wedding-contacts { margin:0 auto 10px; text-align:center; line-height:1.6; }
+.reveal .wedding-contacts p { margin:3px 0; }
+.reveal .wedding-contacts a { color:inherit; text-decoration:underline; text-underline-offset:3px; }
