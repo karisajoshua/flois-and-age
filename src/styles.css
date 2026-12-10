@@ -663,3 +663,13 @@ strong.couple-names { font-size:1.7em; }
 .reveal .guest-guidance > div { padding-block:14px; }
 .reveal .section-intro { margin-block:12px; }
 .reveal .invitation-copy { gap:clamp(14px,2.5svh,24px); padding-block:clamp(32px,6svh,64px); }
+
+/* Portrait silk drapes and consistent invitation heading typography. */
+.wedding-name-stage { min-height:clamp(340px,50svh,540px); }
+.wedding-name-stage .wedding-name-ornament { height:100%; width:auto; max-width:none; object-fit:contain; filter:saturate(.35); }
+@media(max-width:600px) { .wedding-name-stage { min-height:50svh; } .wedding-name-stage .wedding-name-ornament { height:50svh; width:auto; max-width:none; } }
+.experience h1,.experience h2,.experience h3,.experience h4,.experience h5,.experience h6,.experience .invitation-copy > .eyebrow { font-family:"Tangerine","Brush Script MT",cursive; font-weight:700; text-transform:none; letter-spacing:0; }
+.experience h2 { font-size:clamp(2.8rem,8vw,4.5rem); line-height:1.05; }
+.experience h3 { font-size:clamp(1.9rem,5vw,2.8rem); line-height:1.1; }
+.experience .dress-options h3 { font-size:clamp(1.8rem,6vw,2.5rem); }
+.experience .invitation-copy > .eyebrow { font-size:clamp(2.3rem,7vw,3.5rem); line-height:1.1; }
