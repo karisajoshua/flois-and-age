@@ -1,5 +1,5 @@
 import {useState} from 'react';
-type Guest = {name:string; partnerName:string; attending:boolean; guestCount:number};
+type Guest = {guestIsChild?:boolean; partnerIsChild?:boolean; name:string; partnerName:string; attending:boolean; guestCount:number};
 export function DownloadGuestList({guests}:{guests:Guest[]}) {
   const [busy,setBusy]=useState(false);
   const [error,setError]=useState('');
@@ -12,7 +12,7 @@ export function DownloadGuestList({guests}:{guests:Guest[]}) {
       pdf.registerFontkit(fontkit);
       const font=await pdf.embedFont(await fontResponse.arrayBuffer(),{subset:true});
       const emblem=await pdf.embedPng(await mark.arrayBuffer());
-      const names=guests.filter(g=>g.attending).flatMap(g=>[g.name,...(g.guestCount>1 && g.partnerName?[g.partnerName]:[])]).sort((a,b)=>a.localeCompare(b));
+      const names=guests.filter(g=>g.attending).flatMap(g=>[g.name+(g.guestIsChild?' (Child)':''),...(g.guestCount>1 && g.partnerName?[g.partnerName+(g.partnerIsChild?' (Child)':'')]:[])]).sort((a,b)=>a.localeCompare(b));
       const gold=rgb(.62,.47,.24), ink=rgb(.20,.16,.12), pale=rgb(.98,.96,.92);
       const perPage=22, count=Math.max(1,Math.ceil(names.length/perPage));
       pdf.setTitle('Flois & Åge — Confirmed Guest List');
